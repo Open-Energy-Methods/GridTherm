@@ -1,0 +1,25 @@
+                model                      method  horizon   n     rmse      mae      bias  coverage90   width90  interval_score90
+refined_unconstrained observed_temperature_oracle        6 356 1.096517 0.873764 -0.014247    0.716292  2.448533          5.659701
+refined_unconstrained observed_temperature_oracle       24  87 1.018393 0.816258 -0.021487    0.977011  4.851745          4.924165
+refined_unconstrained observed_temperature_oracle       72  28 1.616421 1.239610  0.079819    1.000000  8.302246          8.302246
+refined_unconstrained observed_temperature_oracle      168  10 1.168673 0.990837 -0.084517    1.000000 12.397686         12.397686
+refined_unconstrained   simulated_independent_IID        6 356 2.525160 1.933609 -0.083352    0.598315  4.062968         16.137957
+refined_unconstrained   simulated_independent_IID       24  87 2.379210 1.787261  0.680645    0.816092  6.305174         11.325881
+refined_unconstrained   simulated_independent_IID       72  28 2.572449 1.917604  0.772372    0.857143  9.272911         11.546497
+refined_unconstrained   simulated_independent_IID      168  10 3.067581 2.487159  1.337455    1.000000 13.079800         13.079800
+refined_unconstrained          simulated_joint_AR        6 356 2.154910 1.657187 -0.227469    0.918539  7.257540          9.372229
+refined_unconstrained          simulated_joint_AR       24  87 2.308953 1.741853  0.586035    0.965517 11.432525         12.136009
+refined_unconstrained          simulated_joint_AR       72  28 2.564990 1.931556  0.769120    1.000000 13.510347         13.510347
+refined_unconstrained          simulated_joint_AR      168  10 3.125519 2.536318  1.368384    1.000000 16.271445         16.271445
+       v041_reference observed_temperature_oracle        6 356 0.863983 0.697050  0.026664    0.820225  2.466708          3.565789
+       v041_reference observed_temperature_oracle       24  87 0.857819 0.693268  0.143717    1.000000  4.879486          4.879486
+       v041_reference observed_temperature_oracle       72  28 1.648885 1.333000  0.515586    1.000000  8.256268          8.256268
+       v041_reference observed_temperature_oracle      168  10 1.553077 1.287781  0.682995    1.000000 11.761357         11.761357
+       v041_reference   simulated_independent_IID        6 356 2.363445 1.793910 -0.055473    0.654494  4.292702         13.734732
+       v041_reference   simulated_independent_IID       24  87 2.337372 1.828585  0.905993    0.873563  6.533011         10.446933
+       v041_reference   simulated_independent_IID       72  28 3.082140 2.158132  1.193184    0.892857  9.377571         14.464834
+       v041_reference   simulated_independent_IID      168  10 2.685553 2.126839  2.021636    1.000000 12.405848         12.405848
+       v041_reference          simulated_joint_AR        6 356 2.015969 1.533159 -0.256607    0.938202  7.804040          9.262502
+       v041_reference          simulated_joint_AR       24  87 2.271187 1.790573  0.823398    0.988506 12.272130         12.774031
+       v041_reference          simulated_joint_AR       72  28 3.040316 2.163930  1.196871    0.964286 14.226595         17.415923
+       v041_reference          simulated_joint_AR      168  10 2.929734 2.347681  2.236557    1.000000 16.550182         16.550182

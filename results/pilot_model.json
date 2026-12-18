@@ -1,0 +1,72 @@
+{
+  "independent_rc": {
+    "parameters": [
+      0.0917660133761806,
+      0.19935454335916808,
+      1.3723613554495797,
+      2.8895555360434435,
+      1.2853610430843023,
+      25.039356366252044
+    ],
+    "parameter_names": [
+      "a",
+      "c",
+      "g0",
+      "g1",
+      "g3",
+      "g2"
+    ],
+    "fit": {
+      "success": true,
+      "message": "`ftol` termination condition is satisfied.",
+      "nfev": 14,
+      "jacobian_condition": 19.039160762572724
+    },
+    "eigenvalues_per_h": [
+      -0.0917660133761806,
+      -0.19935454335916808
+    ]
+  },
+  "coupled_rc": {
+    "parameters": [
+      0.10196051253639957,
+      0.00010000000003757573,
+      3.046512055305537,
+      1.0695193869100013,
+      5.823883928642951,
+      152.2615297849542
+    ],
+    "parameter_names": [
+      "a",
+      "b",
+      "c",
+      "g0",
+      "g1",
+      "g2"
+    ],
+    "fit": {
+      "success": true,
+      "message": "`ftol` termination condition is satisfied.",
+      "nfev": 50,
+      "jacobian_condition": 211681.12721521384
+    },
+    "eigenvalues_per_h": [
+      -0.10195704997415067,
+      -3.0466155178678234
+    ]
+  },
+  "protocol": {
+    "sample_interval_minutes": 5,
+    "cut_elapsed_h": 192,
+    "input": "observed ambient and power; assumed energisation; zero-order hold",
+    "train": "0 <= elapsed < 192 h",
+    "test": "192 < elapsed <=264 h; measured initial states at 192 h",
+    "sensitivity": "refit with O1/O4 shifted \u00b12 h; O8 status alternative evaluated without refit",
+    "environment": {
+      "python": "3.13.5",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0"
+    }
+  }
+}

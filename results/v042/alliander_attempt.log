@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/data/GridTherm_v042/GridTherm/src/gridtherm/loading_guide.py", line 52, in <module>
+    d=external();d.to_csv('results/v042/alliander_comparison.csv',index=False);print(d.to_string(index=False));assert d.pass_tolerance_1e_5.all()
+  File "/mnt/data/GridTherm_v042/GridTherm/src/gridtherm/loading_guide.py", line 38, in external
+    from transformer_thermal_model.model import Model
+ModuleNotFoundError: No module named 'transformer_thermal_model'
+Gao equation benchmark maximum error: 2.5912427759067214e-10

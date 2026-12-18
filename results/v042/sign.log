@@ -1,0 +1,25 @@
+             model            parameter        p05      median          p95  nonpositive_fraction
+      unrestricted                tau_h   0.025000    0.050000     0.200000                   0.0
+      unrestricted              decay_h 625.360148 2358.824425          inf                   0.0
+      unrestricted             q_over_r  25.118864   25.118864    25.118864                   0.0
+      unrestricted               offset 264.440048  271.542350   277.255948                   0.0
+      unrestricted         winding_gain   2.791385    2.828905     2.863329                   0.0
+      unrestricted       structure_gain  -0.379156   -0.344216    -0.310793                   1.0
+      unrestricted measurement_variance   0.003409    0.003550     0.003685                   0.0
+positive_structure                tau_h  15.930663   15.930663    15.930663                   0.0
+positive_structure              decay_h 165.792464  625.360148 17280.000000                   0.0
+positive_structure             q_over_r  25.118864   25.118864    25.118864                   0.0
+positive_structure               offset 260.304760  270.663520   274.199407                   0.0
+positive_structure         winding_gain   3.060940    3.096411     3.127339                   0.0
+positive_structure       structure_gain   0.581124    0.692705     0.811850                   0.0
+positive_structure measurement_variance   0.003525    0.003685     0.003836                   0.0
+             model  cadence    n     rmse      mae      bias  coverage90   width90  interval_score90
+      unrestricted        1 2152 0.321452 0.212689  0.001594    0.943309  1.019085          1.206043
+      unrestricted       24 2152 1.395766 0.958109 -0.379498    0.850372  3.328828          5.621617
+      unrestricted      168 2152 2.371715 1.660746 -0.092003    0.927509  8.592101          9.764674
+      unrestricted        0 2152 2.783704 2.111975 -0.131267    1.000000 24.923736         24.923736
+positive_structure        1 2152 0.311712 0.204710  0.013502    0.946097  1.035743          1.249476
+positive_structure       24 2152 1.014475 0.682899  0.001658    0.960967  3.380441          3.989627
+positive_structure      168 2152 2.104964 1.369706  1.017951    0.967472  8.282009          8.591220
+positive_structure        0 2152 4.290281 3.184497  3.087190    0.996283 18.004131         18.042299
+posterior probability structural gain positive 8.826956986186957e-25

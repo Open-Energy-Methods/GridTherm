@@ -1,0 +1,9 @@
+event,elapsed_h,energised_after,basis,uncertainty
+O1,12.0,0,Fig. 5 approximate,approx ±2 h
+O2,36.45,1,CSV power transition,1-min sampling
+O3,83.98333333333333,0,CSV power transition,1-min sampling
+O4,108.0,1,Fig. 5 approximate,approx ±2 h
+O5,132.33333333333334,1,CSV power transition,1-min sampling
+O6,180.46666666666667,0,CSV power transition,1-min sampling
+O7,227.76666666666668,1,CSV power transition,1-min sampling
+O8,253.15,0,CSV power transition,1-min sampling; energisation ambiguous

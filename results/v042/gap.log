@@ -1,0 +1,16 @@
+real missing records 1162 gap runs 37 estimates 2324
+ length kind      mode calibration  windows  calibration_windows    n     rmse      mae      bias  coverage90  width90  interval_score90
+      1   rw    causal  calibrated     1074                 1103 1074 0.276647 0.208785 -0.005701    0.870577 0.778733          1.255172
+      1   rw smoothing  calibrated     1074                 1103 1074 0.138908 0.102656 -0.005197    0.860335 0.389421          0.642133
+      6   rw    causal  calibrated      306                  315 1836 0.700875 0.515518 -0.011549    0.855664 1.824492          3.010777
+      6   rw smoothing  calibrated      306                  315 1836 0.383175 0.275431 -0.009798    0.860022 1.083474          1.739532
+     24   rw    causal  calibrated       85                   88 2040 1.054790 0.785380  0.020409    0.849510 3.031910          4.681521
+     24   rw smoothing  calibrated       85                   88 2040 0.865076 0.655512  0.026881    0.852451 2.277846          3.649964
+     72   rw    causal  calibrated       29                   30 2088 1.300558 0.995864 -0.133914    0.838602 3.629100          5.711541
+     72   rw smoothing  calibrated       29                   30 2088 1.082908 0.837804 -0.141061    0.777778 2.533584          5.008913
+    168   rw    causal  calibrated       11                   13 1848 1.477386 1.186587 -0.433362    0.741342 3.742823          7.523644
+    168   rw smoothing  calibrated       11                   13 1848 1.276316 0.998524 -0.471241    0.799242 3.382298          5.649152
+    336   rw    causal  calibrated        5                    6 1680 1.451565 1.128893 -0.099461    0.777381 3.740995          7.156627
+    336   rw smoothing  calibrated        5                    6 1680 1.360786 1.073723 -0.299502    0.775595 3.392279          6.172089
+    390   rw    causal  calibrated        4                    5 1560 1.563736 1.261576  0.623376    0.769231 3.972277          7.278830
+    390   rw smoothing  calibrated        4                    5 1560 1.356321 1.073195  0.592896    0.749359 3.303223          6.805179

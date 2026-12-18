@@ -1,0 +1,11 @@
+coarse 1.0 grid 1170
+fine 1.0 grid 7650
+fine 0.1 grid 7650
+           parameter  replicates  ks_statistic  ks_pvalue  empirical_90_coverage  rank_mean
+             decay_h          80      0.082435   0.618646                 0.9875   0.489390
+measurement_variance          80      0.080821   0.643017                 0.8750   0.471624
+              offset          80      0.062742   0.891450                 0.8625   0.486512
+            q_over_r          80      0.155197   0.037825                 0.9875   0.569758
+      structure_gain          80      0.073304   0.755281                 0.8625   0.486575
+               tau_h          80      0.061702   0.902329                 0.9875   0.490025
+        winding_gain          80      0.086424   0.559125                 0.8875   0.514006

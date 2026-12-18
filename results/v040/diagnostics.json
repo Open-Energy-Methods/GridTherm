@@ -1,0 +1,38 @@
+{
+  "seed": 20261217,
+  "selected_state": "ou",
+  "state_fits": {
+    "ou": {
+      "phi": 0.99102472848044,
+      "q": 0.10203148253546235,
+      "r": 6.14421235332821e-06,
+      "success": true,
+      "objective": 0.2915835470891891,
+      "starts": [
+        0.2915835472159714,
+        0.2915835470891891
+      ]
+    },
+    "rw": {
+      "phi": 1.0,
+      "q": 0.10223113918099469,
+      "r": 6.14421235332821e-06,
+      "success": true,
+      "objective": 0.2945044181601543,
+      "starts": [
+        0.29450441816015455,
+        0.2945044181601543
+      ]
+    }
+  },
+  "baseline": "lag_two_oil_96",
+  "baseline_coefficients": [
+    272.4265766883587,
+    3.2505684219850037,
+    0.6378743009317132
+  ],
+  "thermal_draws": 800,
+  "bootstrap_replicates_per_block": 300,
+  "selection": "validation NLL at 24h cadence; Q4 reused development period",
+  "force_parameters": "plug-in maximum likelihood; exact Gaussian conditional state inference; not full Bayesian parameter inference"
+}
