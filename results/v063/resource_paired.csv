@@ -1,0 +1,16 @@
+mode,reference,policy,mean_reduction,lo,hi,relative_reduction
+independent_weather,static,thermal,2616.906815,2605.914128,2627.899501,0.5457793114
+independent_weather,static_storage,thermal_storage,171.6786141,161.8872797,181.4699486,0.1657590651
+independent_weather,thermal,thermal_storage,1313.867678,1303.753794,1323.981561,0.6032724997
+independent_weather,thermal_storage,thermal_storage_shift,132.3942866,125.8562575,138.9323157,0.1532282486
+independent_weather,static,thermal_storage_shift,4063.168779,4046.292988,4080.04457,0.8474101737
+matched_constant,static,thermal,2616.953777,2605.999218,2627.908335,0.5475467204
+matched_constant,static_storage,thermal_storage,170.0092363,161.352392,178.6660806,0.1670024284
+matched_constant,thermal,thermal_storage,1314.467286,1304.480822,1324.45375,0.6078566493
+matched_constant,thermal_storage,thermal_storage_shift,135.8061002,129.7113281,141.9008722,0.1601495831
+matched_constant,static,thermal_storage_shift,4067.227163,4050.728064,4083.726261,0.8509882422
+shared_weather,static,thermal,2597.42603,2587.494815,2607.357245,0.5281367272
+shared_weather,static_storage,thermal_storage,156.4624868,146.8244262,166.1005475,0.1310566098
+shared_weather,thermal,thermal_storage,1283.276161,1273.550693,1293.001628,0.5529770818
+shared_weather,thermal_storage,thermal_storage_shift,120.2055279,114.709076,125.7019799,0.1158728414
+shared_weather,static,thermal_storage_shift,4000.907718,3984.075998,4017.739439,0.8135077897

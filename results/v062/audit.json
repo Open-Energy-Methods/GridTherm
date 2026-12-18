@@ -1,0 +1,16 @@
+{
+  "ac_residual": 6.769064475609099e-14,
+  "ac_balance": 6.944234676116638e-13,
+  "soc_error": 1.0266808736503208e-08,
+  "p_balance": 3.428363370971965e-09,
+  "q_balance": 9.244049969936439e-10,
+  "thermal_bound_error": 3.2210873177206163e-09,
+  "current_bound_error": 0.0,
+  "simultaneous": 0.0,
+  "island_service": 0.0,
+  "max_inverter_MVA": 3.0000000000000027,
+  "hours": 23328,
+  "solves": 18360,
+  "electrical_hours": 0,
+  "thermal_hours": 0
+}

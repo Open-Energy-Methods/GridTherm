@@ -1,0 +1,17 @@
+{
+  "certificate_current_error": 0.0,
+  "certificate_voltage_error": -0.0019968707256111,
+  "certificate_tie_error": 2.7550129080703333e-13,
+  "certificate_disk_error": 1.3877787807814457e-17,
+  "power_balance_error": 3.425608408047509e-11,
+  "residual_pu": 1.3528778097793293e-10,
+  "island_service_mwh": 0.0,
+  "soc_error": 1.461454782414329e-06,
+  "terminal_soc_error": 0.0,
+  "task_error": 3.326664819169878e-07,
+  "simultaneous": 0.0,
+  "load_balance_error": 9.177208992738883e-09,
+  "ac_hours": 18144,
+  "lp_solves": 756,
+  "pandapower_executed": false
+}

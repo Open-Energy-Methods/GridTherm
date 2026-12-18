@@ -1,0 +1,15 @@
+{
+  "balance_error": 6.084022174945858e-14,
+  "soc_error": 2.220446049250313e-14,
+  "terminal_soc_error": 0.0,
+  "flex_error": 0.0,
+  "simultaneous_charge_discharge": 0.0,
+  "planned_slack_Kh": 0.0,
+  "max_tie_violation": 0.0,
+  "max_outage_flow": 0.0,
+  "max_loading_violation": 4.218847493575595e-15,
+  "scenarios": 36,
+  "policies": 8,
+  "lp_solves": 864,
+  "hour_zone_rows": 41472
+}

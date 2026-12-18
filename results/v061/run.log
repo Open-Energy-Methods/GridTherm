@@ -1,0 +1,45 @@
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+            policy  mean_ens_mwh  mean_base_ens_mwh  mean_flex_ens_mwh  thermal_hours  electrical_hours  thermal_cases  electrical_cases  max_hot_C  mean_loss_mwh
+  ac_envelope_flex     40.569018          40.569018           0.000000              0                 0              0                 0 106.997665       9.843913
+   ac_envelope_r08     43.225139          43.225139           0.000000              0                 0              0                 0 106.997665       9.713842
+   ac_envelope_r12     41.342107          41.342107           0.000000              0                 0              0                 0 107.024463       9.798498
+         ac_static     95.361783          71.353649          24.008134              0                 0              0                 0 107.094240       8.744623
+    ac_static_flex     46.900477          46.900477           0.000000              0                 0              0                 0 107.025476       9.640404
+        ac_thermal     70.764597          57.479661          13.284937              0                 0              0                 0 107.094240       9.317736
+ac_thermal_nominal     37.783777          37.783777           0.000000            107                 0              8                 0 113.623286       9.910855
+{'certificate_current_error': 0.0, 'certificate_voltage_error': -0.0019968707256111, 'certificate_tie_error': 2.7550129080703333e-13, 'certificate_disk_error': 1.3877787807814457e-17, 'power_balance_error': 3.425608408047509e-11, 'residual_pu': 1.3528778097793293e-10, 'island_service_mwh': 0.0, 'soc_error': 1.461454782414329e-06, 'terminal_soc_error': 0.0, 'task_error': 3.326664819169878e-07, 'simultaneous': 0.0, 'load_balance_error': 9.177208992738883e-09, 'ac_hours': 18144, 'lp_solves': 756, 'pandapower_executed': False}

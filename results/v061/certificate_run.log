@@ -1,0 +1,10 @@
+random cases 2400 root failures 0 constraint violations 0
+disk_excess            -3.508330e-03
+lower_voltage_excess    0.000000e+00
+upper_voltage_excess    0.000000e+00
+current_bound_excess    0.000000e+00
+tie_bound_excess        0.000000e+00
+root_current_diff       1.232903e-10
+root_voltage_diff       2.822853e-12
+dtype: float64
+worst heating cases 216 violations 0 peak hotspot 108.23494843639907 peak oil 91.90152692636565

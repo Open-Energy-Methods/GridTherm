@@ -1,0 +1,59 @@
+saved 12
+saved 13
+saved 14
+saved 15
+saved 16
+saved 17
+saved 18
+saved 19
+saved 20
+saved 21
+saved 22
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py", line 159, in one
+    h,d=replay(s,p);hs.append(h);ds.append(d)
+        ~~~~~~^^^^^
+  File "/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py", line 141, in replay
+    a,dem,av,tie=forecast(s,h,end,policy.reserve);d=plan(a,dem,av,tie,bound,soc,rem,h,policy);solves+=1;idx=0
+                                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py", line 131, in plan
+    x=lp.solve();return {n:x[i] for n,i in [('p',p),('q',q),('k',k),('shed',shed),('flex',flex),('ch',ch),('dis',dis),('qr',qr),('soc',soc),('oil',oil),('grad',grad),('miss',miss),('short',short)]}
+  File "/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/network_dispatch.py", line 75, in solve
+    if not res.success:raise RuntimeError(res.message)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py", line 175, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py", line 167, in main
+    for i in pool.map(one,pending):print('saved',i,flush=True)
+             ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)

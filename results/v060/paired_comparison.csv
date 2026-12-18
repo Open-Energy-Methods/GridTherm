@@ -1,0 +1,8 @@
+reference,alternative,mean_ens_reduction_mwh,bootstrap_p025,bootstrap_p975,wins,ties,losses
+static,thermal,23.89527193,17.80465522,30.12625988,36,0,0
+static_flex,thermal_flex,9.612711995,6.443947253,12.9115058,27,9,0
+thermal_flex,thermal_margin_flex,-2.073430668,-2.853681385,-1.360759438,0,14,22
+thermal,thermal_flex,20.76324604,16.78595019,24.69532633,30,6,0
+thermal,thermal_storage,14.15070646,10.96545381,17.30378392,30,6,0
+thermal,thermal_shift,11.22919016,8.881051867,13.57200225,30,6,0
+thermal_flex,thermal_envelope_flex,-2.803047213,-3.606986128,-2.004039461,0,13,23

@@ -1,0 +1,7 @@
+{
+  "residual_pu": 1.3027690037858974e-10,
+  "power_balance_error_mw": 6.465933344301789e-11,
+  "island_net_error_mw": 1.9999992773023223e-09,
+  "rows": 20736,
+  "upstream_pandapower_executed": false
+}

@@ -1,0 +1,77 @@
+rep 4 elapsed 16.9
+rep 8 elapsed 26.6
+rep 12 elapsed 37.3
+rep 16 elapsed 47.4
+rep 20 elapsed 57.4
+rep 24 elapsed 68.6
+rep 28 elapsed 68.9
+rep 32 elapsed 69.2
+rep 36 elapsed 69.4
+rep 40 elapsed 69.6
+rep 44 elapsed 69.9
+rep 48 elapsed 70.1
+rep 52 elapsed 70.4
+rep 56 elapsed 70.6
+rep 60 elapsed 70.9
+rep 64 elapsed 71.1
+rep 68 elapsed 71.3
+rep 72 elapsed 71.6
+rep 76 elapsed 71.8
+rep 80 elapsed 72.0
+rep 84 elapsed 72.2
+rep 88 elapsed 72.5
+rep 92 elapsed 72.7
+rep 96 elapsed 73.0
+rep 100 elapsed 73.2
+rep 104 elapsed 73.4
+rep 108 elapsed 73.7
+rep 112 elapsed 73.9
+rep 116 elapsed 74.2
+rep 120 elapsed 74.4
+rep 124 elapsed 74.7
+rep 128 elapsed 74.9
+            mode contrast            kind metric  years  estimate_mw  bootstrap_lo  bootstrap_hi  bootstrap_bracket_fraction  nonmonotone_steps      target  grid_max
+matched_constant combined            elcc   eens     24          NaN           NaN           NaN                         0.0                  0 4779.223236       4.0
+matched_constant combined            elcc   lole     24          NaN           NaN           NaN                         0.0                  0 1235.000000       4.0
+matched_constant combined firm_equivalent   eens     24     3.450988      3.341260      3.555485                         1.0                  0  688.451561       4.0
+matched_constant combined firm_equivalent   lole     24     3.196560      3.100601      3.290394                         1.0                  0  164.833333       4.0
+matched_constant  storage            elcc   eens     24     2.072773      2.042871      2.102187                         1.0                  0 2154.593751       4.0
+matched_constant  storage            elcc   lole     24     2.336492      2.325580      2.349427                         1.0                  0  450.416667       4.0
+matched_constant  storage firm_equivalent   eens     24     1.983353      1.925072      2.066970                         1.0                  0  832.315291       4.0
+matched_constant  storage firm_equivalent   lole     24     2.589249      2.502888      2.666440                         1.0                  0  168.625000       4.0
+matched_constant  thermal            elcc   eens     24     0.537938      0.489980      0.587458                         1.0                  0 1005.940717       4.0
+matched_constant  thermal            elcc   lole     24     0.654656      0.581113      0.733500                         1.0                  0  198.750000       4.0
+matched_constant  thermal firm_equivalent   eens     24     0.472972      0.421035      0.524879                         1.0                  0  832.315291       4.0
+matched_constant  thermal firm_equivalent   lole     24     0.469737      0.409083      0.534215                         1.0                  0  168.625000       4.0
+  shared_weather combined            elcc   eens     24          NaN           NaN           NaN                         0.0                  0 4887.677804       4.0
+  shared_weather combined            elcc   lole     24          NaN           NaN           NaN                         0.0                  0 1219.791667       4.0
+  shared_weather combined firm_equivalent   eens     24     3.318892      3.183402      3.445606                         1.0                  0  875.054233       4.0
+  shared_weather combined firm_equivalent   lole     24     3.222720      3.110726      3.336806                         1.0                  0  170.083333       4.0
+  shared_weather  storage            elcc   eens     24     2.068466      2.028343      2.107563                         1.0                  0 2281.041694       4.0
+  shared_weather  storage            elcc   lole     24     2.333804      2.319221      2.351015                         1.0                  0  438.958333       4.0
+  shared_weather  storage firm_equivalent   eens     24     1.936241      1.870590      2.006813                         1.0                  0 1001.343016       4.0
+  shared_weather  storage firm_equivalent   lole     24     2.575080      2.513453      2.638199                         1.0                  0  173.083333       4.0
+  shared_weather  thermal            elcc   eens     24     0.531556      0.470857      0.578180                         1.0                  0 1163.016561       4.0
+  shared_weather  thermal            elcc   lole     24     0.687186      0.611374      0.769810                         1.0                  0  200.708333       4.0
+  shared_weather  thermal firm_equivalent   eens     24     0.476822      0.423011      0.530924                         1.0                  0 1001.343016       4.0
+  shared_weather  thermal firm_equivalent   lole     24     0.500000      0.438120      0.579714                         1.0                  0  173.083333       4.0
+metric                             comparison       mean         lo         hi  years  case_mean  reference_mean
+  eens independent_weather - matched_constant  19.449626 -51.972569  90.871820    128 731.638866      712.189240
+  eens  shared_detached - independent_weather  -0.707656 -59.445331  58.030018    128 730.931209      731.638866
+  eens       shared_weather - shared_detached 186.254998 104.788073 267.721922    128 917.186207      730.931209
+  eens      shared_weather - matched_constant 204.996967 128.060373 281.933561    128 917.186207      712.189240
+  lole independent_weather - matched_constant   3.351562  -9.922918  16.626043    128 170.835938      167.484375
+  lole  shared_detached - independent_weather  -8.171875 -18.833390   2.489640    128 162.664062      170.835938
+  lole       shared_weather - shared_detached  10.835938  -2.134383  23.806258    128 173.500000      162.664062
+  lole      shared_weather - matched_constant   6.015625  -7.050066  19.081316    128 173.500000      167.484375
+metric  failure_factor  repair_factor        mean  paired_difference          lo          hi  years
+  eens             0.5            1.0  440.487911        -434.566322 -542.856050 -326.276594     24
+  eens             1.0            0.5 1511.003490         635.949257  456.835113  815.063401     24
+  eens             1.0            1.0  875.054233           0.000000    0.000000    0.000000     24
+  eens             1.0            2.0  492.958924        -382.095309 -485.064223 -279.126395     24
+  eens             2.0            1.0 1718.137824         843.083591  692.543427  993.623755     24
+  lole             0.5            1.0   97.958333         -72.125000  -89.543945  -54.706055     24
+  lole             1.0            0.5  271.583333         101.500000   74.384673  128.615327     24
+  lole             1.0            1.0  170.083333           0.000000    0.000000    0.000000     24
+  lole             1.0            2.0  106.000000         -64.083333  -80.218419  -47.948248     24
+  lole             2.0            1.0  310.750000         140.666667  120.280706  161.052627     24

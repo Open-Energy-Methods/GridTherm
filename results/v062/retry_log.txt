@@ -1,0 +1,20 @@
+/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py:144: RuntimeWarning: Identical LP solver fallback rolling_reserve_PQ hour 35: highs-ipm; residual 9.24e-14
+  warnings.warn(f'Identical LP solver fallback {policy.name} hour {hour0}: {method}; residual {violation:.3g}',RuntimeWarning)
+/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py:144: RuntimeWarning: Identical LP solver fallback rolling_reserve_PQ hour 53: highs-ipm; residual 2.84e-14
+  warnings.warn(f'Identical LP solver fallback {policy.name} hour {hour0}: {method}; residual {violation:.3g}',RuntimeWarning)
+/mnt/data/GridTherm_v062/GridTherm/src/gridtherm/forecast_dispatch.py:144: RuntimeWarning: Identical LP solver fallback rolling_reserve_PQ hour 58: highs-ipm; residual 1.78e-13
+  warnings.warn(f'Identical LP solver fallback {policy.name} hour {hour0}: {method}; residual {violation:.3g}',RuntimeWarning)
+saved 23
+saved 32
+saved 35
+                 policy  cases   mean_ens  mean_base_ens  mean_flex_missed  mean_augmented_loss  mean_soc_short  mean_final_soc  mean_q_support  mean_loss_mwh    max_hot  electrical_hours  thermal_hours  mean_forecast_mae  solves
+             perfect_PQ     36  36.437573      36.437573      3.971613e-16            36.437573    0.000000e+00             8.0      170.890883       9.285074 104.875192                 0              0                NaN     108
+       perfect_tight_PQ     36  36.006080      36.006080      1.511782e-12            36.006080    0.000000e+00             8.0      101.020165       9.565641 105.677890                 0              0                NaN     108
+             rolling_PQ     36  45.990313      45.962930      2.738312e-02            45.990313    1.233581e-17             8.0      130.939124       9.201913 104.838927                 0              0           0.307676    2592
+         rolling_P_only     36 108.295747     106.824124      1.471623e+00           108.295747    0.000000e+00             8.0        0.000000       8.469936  87.116966                 0              0           0.307676    2592
+     rolling_reserve_PQ     36  45.346031      45.346031      0.000000e+00            45.346031    0.000000e+00             8.0      153.143825       9.145399 104.906922                 0              0           0.452562    2592
+      rolling_static_PQ     36  52.139220      51.957323      1.818966e-01            52.139220    1.233581e-17             8.0      181.545263       8.751541 104.841213                 0              0           0.307676    2592
+       rolling_tight_PQ     36  45.158797      45.078044      8.075308e-02            45.158797    1.023872e-15             8.0       55.754070       9.506188 105.593613                 0              0           0.307676    2592
+   rolling_tight_P_only     36  50.635023      50.544364      9.065906e-02            50.635023    9.621933e-16             8.0        0.000000       9.609772 106.658517                 0              0           0.307676    2592
+rolling_tight_static_PQ     36  51.269170      51.224602      4.456773e-02            51.269170    0.000000e+00             8.0       79.349859       9.190112 105.630172                 0              0           0.307676    2592
+{'ac_residual': 6.769064475609099e-14, 'ac_balance': 6.944234676116638e-13, 'soc_error': 1.0266808736503208e-08, 'p_balance': 3.428363370971965e-09, 'q_balance': 9.244049969936439e-10, 'thermal_bound_error': 3.2210873177206163e-09, 'current_bound_error': 0.0, 'simultaneous': 0.0, 'island_service': 0.0, 'max_inverter_MVA': 3.0000000000000027, 'hours': 23328, 'solves': 18360, 'electrical_hours': 0, 'thermal_hours': 0}
