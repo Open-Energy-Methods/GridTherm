@@ -1,0 +1,17 @@
+{
+  "cases": 610,
+  "passed": 610,
+  "failed": 0,
+  "pandapower": "3.3.0",
+  "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+  "source_sha256": {
+    "sample.csv": "b75f9b74bb2e7df5e5e39c9fcf3cbeb0a316dcbf7de91de4228571667061729d"
+  },
+  "csv_sha256": "1b7cd76045c2305f7049465d2a2c2b323a10ec5975bee65db4989b1219d915d2",
+  "maximum_errors": {
+    "voltage_error_pu": 1.2761409846023327e-11,
+    "current_error_pu": 7.069794055736267e-11,
+    "slack_p_error_mw": 1.2821743666791008e-10,
+    "slack_q_error_mvar": 1.9153674202243565e-09
+  }
+}
