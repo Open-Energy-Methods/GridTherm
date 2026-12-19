@@ -1,0 +1,37 @@
+{
+  "sample_cases": 1998,
+  "sample_failed": 0,
+  "sample_maxima": {
+    "voltage_error": 8.579650194152348e-12,
+    "current_error": 2.4386423436162374e-11,
+    "saved_vm_error": 8.580136601210597e-12,
+    "balance": 1.3107417843296724e-09
+  },
+  "annual_replays": [
+    {
+      "refine": false,
+      "hours": 9480,
+      "scored_hours": 8760,
+      "eens": 4413.228574993882,
+      "max_oil_error": 4.885691851086449e-10,
+      "max_hot_error": 8.562466291550663e-10,
+      "max_soc_error": 0.0,
+      "max_injection_error": 2.1316282072803006e-14,
+      "max_balance": 3.1936165335953344e-09,
+      "max_current_error": 1.319566678148476e-11
+    },
+    {
+      "refine": true,
+      "hours": 9480,
+      "scored_hours": 8760,
+      "eens": 3627.462081523622,
+      "max_oil_error": 8.231140213865729e-10,
+      "max_hot_error": 1.0519158877286827e-09,
+      "max_soc_error": 0.0,
+      "max_injection_error": 2.1316282072803006e-14,
+      "max_balance": 3.1936165335953344e-09,
+      "max_current_error": 1.319566678148476e-11
+    }
+  ],
+  "external": false
+}

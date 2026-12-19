@@ -1,0 +1,44 @@
+Completed cold none static_no_der
+Completed cold none thermal_der
+Completed cold none thermal_no_der
+Completed cold none thermal_der_storage
+Completed cold none perfect_coordinated
+Completed cold none coordinated
+Completed cold T1 static_no_der
+Completed cold T1 thermal_no_der
+Completed cold T1 thermal_der
+Completed cold T1 thermal_der_storage
+Completed cold T1 coordinated
+Completed cold T1 perfect_coordinated
+Completed mild T2 static_no_der
+Completed mild T2 thermal_no_der
+Completed mild T2 thermal_der
+Completed mild T2 thermal_der_storage
+Completed mild T2 coordinated
+Completed mild T2 perfect_coordinated
+Completed hot none static_no_der
+Completed hot none thermal_no_der
+Completed hot none thermal_der
+Completed hot none thermal_der_storage
+Completed hot none coordinated
+Completed hot none perfect_coordinated
+Completed hot T1 static_no_der
+Completed hot T1 thermal_no_der
+Completed hot T1 thermal_der
+Completed hot T1 thermal_der_storage
+Completed hot T1 coordinated
+Completed hot line static_no_der
+Completed hot T1 perfect_coordinated
+Completed hot line thermal_no_der
+Completed hot line thermal_der
+Completed hot line thermal_der_storage
+Completed hot line coordinated
+Completed hot line perfect_coordinated
+             policy    ens_mwh   base_ens  task_missed  renew_used  renew_curtail  battery_charge  battery_discharge  final_soc  peak_hot  peak_oil  refined_hours  reverse_hours
+        coordinated  81.388102  81.388102     0.000000   43.476665            0.0       17.549673          14.612418   1.290696 98.341869 79.269920      48.000000      47.833333
+perfect_coordinated  81.127482  81.127482     0.000000   43.476665            0.0       17.854080          14.887146   1.290696 98.338267 79.274991      48.000000      47.833333
+      static_no_der 130.330887 128.074720     2.256166    0.000000            0.0        0.000000           0.000000   0.000000 95.693687 77.299250      48.000000       0.000000
+        thermal_der 104.850807 104.251380     0.599427   43.476665            0.0        0.000000           0.000000   0.000000 98.126018 79.025571      44.333333      47.833333
+thermal_der_storage  83.137459  83.137459     0.000000   43.476665            0.0       17.156318          14.257415   1.290696 98.314107 79.256887      48.000000      47.833333
+     thermal_no_der 118.968590 117.284154     1.684436    0.000000            0.0        0.000000           0.000000   0.000000 98.858811 79.725425      48.000000       0.000000
+{'hours': 1728, 'scenarios': 36, 'refinements': 1706, 'refine_failures': 0, 'max_soc_error': 3.552713678800501e-15, 'max_voltage_difference': 9.737246528248491e-11, 'max_current_difference': 7.461756906801398e-11, 'max_balance': 4.420506473332423e-09, 'max_hot': 109.69022655294614, 'max_oil': 92.30237639981812, 'max_inverter': 1.2000000000000002, 'reverse_bus_hours': 1148, 'reverse_slack_hours': 0, 'external_pandapower_executed': False}

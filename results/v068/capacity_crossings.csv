@@ -1,0 +1,7 @@
+kind,bus,value_mw,status,bootstrap_bracket_fraction,conditional_low,conditional_high
+ELCC,1,2.467377670665922,interpolated,1.0,2.3354019934841044,2.6118885503768583
+firm_local_offset,1,,unbracketed,0.0,,
+ELCC,10,0.28643930756677266,interpolated,1.0,0.28344199716829593,0.2894607064348846
+firm_local_offset,10,,nonmonotone,0.0,,
+ELCC,12,,unbracketed,0.0,,
+firm_local_offset,12,,nonmonotone,0.0,,

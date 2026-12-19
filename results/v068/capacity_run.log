@@ -1,0 +1,11 @@
+capacity year 2 seconds 33.3
+capacity year 0 seconds 34.1
+capacity year 1 seconds 34.2
+capacity year 3 seconds 58.3
+              kind  bus  value_mw       status  bootstrap_bracket_fraction  conditional_low  conditional_high
+              ELCC    1  2.467378 interpolated                         1.0         2.335402          2.611889
+firm_local_offset    1       NaN  unbracketed                         0.0              NaN               NaN
+              ELCC   10  0.286439 interpolated                         1.0         0.283442          0.289461
+firm_local_offset   10       NaN  nonmonotone                         0.0              NaN               NaN
+              ELCC   12       NaN  unbracketed                         0.0              NaN               NaN
+firm_local_offset   12       NaN  nonmonotone                         0.0              NaN               NaN

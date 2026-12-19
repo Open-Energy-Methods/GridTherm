@@ -1,0 +1,20 @@
+case                    1.500000e+01
+voltage_error           3.287749e-12
+current_error           2.087071e-11
+certificate_residual    0.000000e+00
+disk                    8.615124e-02
+dtype: float64      topology  slack_mw   used_mw
+0       stock -0.906258  1.281732
+1      meshed -1.334365  1.710000
+2  T1_restore -0.946216  1.322166
+3  T2_restore -1.066641  1.442939
+4    blackout  0.000000  0.000000
+hour                  4.700000e+01
+net_error             7.160723e-15
+soc_error             3.552714e-15
+missed_error          4.007211e-16
+ens_error             7.105427e-15
+resource_violation    8.881784e-16
+oil_error             8.442953e-10
+hot_error             1.773316e-09
+dtype: float64

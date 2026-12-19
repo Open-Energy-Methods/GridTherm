@@ -1,0 +1,16 @@
+........................................................................ [ 35%]
+........................................................................ [ 71%]
+...................................................F.....                [100%]
+=================================== FAILURES ===================================
+_________________ test_ranked_feasible_and_no_worse_than_head __________________
+
+    def test_ranked_feasible_and_no_worse_than_head():
+        for code in (0,1,2,4,3):
+            _,Z,C,w,off,lim,co,av=matrices(np.array([code]));d=DEMAND*1.1*co[0];inj=-(PV+WIND)*co[0];args=(d,inj.astype(complex),Z[0],C[0],w[0],off[0],lim[0],co[0]);f,served,k,mn,mx,ok=ranked_allocate(*args);head=allocation(*args,True)
+>           assert ok and served.real.sum()>=head[1].real.sum()-1e-8 and np.all(served.real<=d.real+1e-8)
+E           assert (False)
+
+tests/test_v069.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v069.py::test_ranked_feasible_and_no_worse_than_head - assert (False)
+1 failed, 200 passed in 29.99s

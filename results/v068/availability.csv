@@ -1,0 +1,4 @@
+mode,transformer_down,line_down,both_down,stress
+independent_weather,158.875,222.0,0.25,923.75
+matched_constant,165.5,218.75,1.75,923.75
+shared_weather,183.75,217.25,6.125,923.75

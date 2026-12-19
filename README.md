@@ -1,32 +1,34 @@
-# GridTherm v0.6.6 — Operating-point-centred electrothermal AC OPF
+# GridTherm v0.6.9 — CIGRE annual dispatch refinement
 
 Independent Open Energy Methods research prototype using public transformer experiments and synthetic/benchmark networks. No affiliation with KTH, READY, SINTEF, CIGRE or pandapower. AI-assisted implementation and analysis; independently review before external submission. Not an operational asset rating or capacity accreditation tool.
 
 ## Latest research
 
-A generalized operating-point-centred AC restriction for the reconstructed CIGRE MV network, feasible local nonlinear OPF reference, and six-hour joint electrical/thermal planning. See [derivation and qualification](research/cigre_adaptive_opf_report.md). Prior releases preserved, including [v0.6.5](research/frozen_v065/README.md), [capacity value](research/capacity_value_report.md) and [chronological reliability](research/chronological_reliability_report.md).
+Ranked AC-feasible annual load allocation, battery inverter reactive-power trials, 72 load-only adaptive-OPF comparisons, 168 unique policy-years (1,471,680 scored hours), four weather availability models, 16 matched annual replicates per weather mode, exact two-transformer Markov count benchmark, stationary importance sampling, updated locational capacity pilot and signed-seed recovery diagnostic. See [methodology and results](research/cigre_reliability_refinement_report.md). Prior releases preserved, including [annual reliability pilot](research/cigre_reliability_pilot_report.md), [signed P-Q DER coordination](research/cigre_der_report.md), [adaptive AC-OPF](research/cigre_adaptive_opf_report.md), [capacity value](research/capacity_value_report.md), [chronological reliability](research/chronological_reliability_report.md).
 
-The user-run native CIGRE v0.6.5 audit reported 204/204 passes; raw external evidence has not yet been received. External pandapower replay of the new schedules is provided separately and remains pending. Internal replay uses two numerical methods for the same circuit.
+The annual model is a heuristic, not MPC or optimality proof. Four-year capacity crossings remain preliminary, firm comparator nonmonotone. The separate seed-recovery candidate is not integrated into annual results. Stationary importance sampling is not an annual EENS estimator. All outage and equipment parameters remain synthetic. v0.6.6 native pandapower evidence is published separately at [evidence commit ed95c1a](https://github.com/Open-Energy-Methods/GridTherm/commit/ed95c1a711a632387f6f253d563412841efe76db). Retain that remote evidence when importing this snapshot. v0.6.7 and v0.6.8 external passes reported by user; raw evidence pending. v0.6.9 sampled pandapower replay pending.
 
 ## Reproduction
 
-Use a dedicated virtual environment and the pinned test dependencies; avoid modifying global Python.
+Dedicated virtual environment, pinned test dependencies. Use a separate extracted copy for runs. Set BLAS thread count to 1 in shell or PowerShell. From the repository root:
 
 ```sh
 python -m pip install -e '.[test]'
 python -m pip check
 python -m pytest -q
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m gridtherm.cigre_opf_study --workers 4
-python -m gridtherm.cigre_opf_ablation
-python -m gridtherm.cigre_opf_verify
-python -m gridtherm.cigre_opf_review
+python -m gridtherm.cigre_reliability_refine --years 4 --workers 4
+python -m gridtherm.cigre_reliability_ensemble --years 16 --workers 4
+python -m gridtherm.cigre_reliability_capacity_refine --workers 4
+python -m gridtherm.cigre_reliability_markov_exact
+python -m gridtherm.cigre_signed_seed_probe
+python -m gridtherm.cigre_reliability_refine_audit
 ```
 
-For optional external verification in a compatible isolated environment:
+Optional external sample replay (not full annual reliability verification):
 
 ```sh
 python -m pip install -e '.[test,benchmark]'
-python -m gridtherm.cigre_opf_external
+python -m gridtherm.cigre_reliability_refine_external
 ```
 
-The external runner reads frozen hourly schedules, writes only to `external_benchmarks/cigre_v066`, and exits nonzero on any failed comparison. All results are deterministic scenario studies, not operational ratings or annual reliability estimates. Execution time columns are machine-dependent. The SHA-256 manifest `research/freeze_manifest_v066.sha256` covers this snapshot excluding itself. Prior results retained. Independent RTS-GMLC, PRAS, Alliander, SINTEF and manufacturer data remain outstanding. No GitHub publication implied.
+Previous README/pyproject frozen in research/frozen_v068; full previous release manifest retained.

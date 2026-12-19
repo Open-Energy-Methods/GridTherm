@@ -1,0 +1,22 @@
+{
+  "version": "0.6.9",
+  "factorial_policy_years": 40,
+  "weather_policy_years": 64,
+  "weather_reused_years": 16,
+  "capacity_additional_years": 80,
+  "unique_policy_years": 168,
+  "scored_hours": 1471680,
+  "warmup_hours_per_year": 720,
+  "violations": 0,
+  "max_hot": 109.99998857270177,
+  "max_oil": 92.3760111525944,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "numba": "0.65.1"
+  },
+  "sample_sha256": "b75f9b74bb2e7df5e5e39c9fcf3cbeb0a316dcbf7de91de4228571667061729d",
+  "external": false
+}

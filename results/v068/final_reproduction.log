@@ -1,0 +1,27 @@
+completed year 2 seconds 7.2
+completed year 0 seconds 7.3
+completed year 1 seconds 7.6
+completed year 3 seconds 14.4
+completed year 4 seconds 14.5
+completed year 5 seconds 14.6
+completed year 6 seconds 20.5
+completed year 7 seconds 20.6
+               mode           policy  years         eens     lole  events   max_event   peak_hot  peak_oil  both_down
+independent_weather           static      8 16386.821061 2528.625 494.375 1141.092228 108.987773 90.378142      0.250
+independent_weather    storage_heads      8  9647.470312 1637.625 375.375 1114.008237 107.213600 88.744644      0.250
+independent_weather storage_original      8  6122.037406  632.000 297.625 1110.184939 107.288730 88.743815      0.250
+independent_weather   storage_second      8  9822.488313 1657.625 375.750 1113.061770 107.211211 88.742784      0.250
+independent_weather          thermal      8 16386.768257 2528.500 494.250 1141.092228 109.479080 90.555038      0.250
+independent_weather      thermal_der      8  9850.360822 1664.750 376.750 1114.198384 107.211211 88.742784      0.250
+   matched_constant           static      8 16470.605615 2537.000 493.875 1141.617660 107.547294 89.343124      1.750
+   matched_constant    storage_heads      8  9729.516076 1646.250 376.750 1111.328108 106.410564 88.596553      1.750
+   matched_constant storage_original      8  6212.436992  640.500 298.375 1104.138053 107.288730 88.595916      1.750
+   matched_constant   storage_second      8  9905.083968 1667.750 376.750 1109.751339 106.408159 88.594149      1.750
+   matched_constant          thermal      8 16470.605615 2537.000 493.875 1141.617660 107.547294 89.343124      1.750
+   matched_constant      thermal_der      8  9932.785295 1673.500 377.875 1111.623643 106.408159 88.594149      1.750
+     shared_weather           static      8 16946.296634 2536.625 490.375 1199.827116 107.547294 89.343124      6.125
+     shared_weather    storage_heads      8 10242.149194 1659.000 378.250 1162.451687 106.410564 88.596553      6.125
+     shared_weather storage_original      8  6734.481289  650.750 298.125 1160.702390 107.288730 88.595916      6.125
+     shared_weather   storage_second      8 10421.949768 1680.375 378.625 1161.686827 106.408159 88.594149      6.125
+     shared_weather          thermal      8 16946.296634 2536.625 490.375 1199.827116 107.547294 89.343124      6.125
+     shared_weather      thermal_der      8 10445.538011 1686.250 379.375 1162.527857 106.408159 88.594149      6.125

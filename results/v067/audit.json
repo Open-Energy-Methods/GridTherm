@@ -1,0 +1,16 @@
+{
+  "hours": 1728,
+  "scenarios": 36,
+  "refinements": 1706,
+  "refine_failures": 0,
+  "max_soc_error": 3.552713678800501e-15,
+  "max_voltage_difference": 9.737246528248491e-11,
+  "max_current_difference": 7.461756906801398e-11,
+  "max_balance": 4.420506473332423e-09,
+  "max_hot": 109.69022655294614,
+  "max_oil": 92.30237639981812,
+  "max_inverter": 1.2000000000000002,
+  "reverse_bus_hours": 1148,
+  "reverse_slack_hours": 0,
+  "external_pandapower_executed": false
+}

@@ -1,0 +1,4 @@
+original_ok  recovered_ok
+False        True            33
+True         True            27
+dtype: int64

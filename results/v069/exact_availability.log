@@ -1,0 +1,5 @@
+               mode  states  exact_hour_probability  exact_annual_mean  exact_annual_sd  exact_any_event_probability  simulated_mean  simulated_ci_low  simulated_ci_high  simulated_fraction_any  years
+   matched_constant       4                0.000092           0.802656         3.338788                     0.102206          0.8750         -0.853041           2.603041                  0.1250     16
+independent_weather      16                0.000092           0.802656         3.319482                     0.101397          1.0000         -0.866287           2.866287                  0.1250     16
+   shared_unaligned       8                0.000530           4.646338         9.177731                     0.366253          1.5625         -0.689592           3.814592                  0.1875     16
+     shared_weather       8                0.000530           4.646338         9.177731                     0.366253          3.9375         -0.018951           7.893951                  0.3750     16
