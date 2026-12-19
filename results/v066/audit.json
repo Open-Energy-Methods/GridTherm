@@ -1,0 +1,38 @@
+{
+  "static_cases": 72,
+  "static_nlp_runs": 216,
+  "static_nlp_success": 213,
+  "mean_static_mw": {
+    "fixed": 24.90095932050477,
+    "radius_only": 25.19973695778687,
+    "centered": 26.32661946842518,
+    "nlp_best": 26.327425714343526
+  },
+  "centered_recovered_fraction": 0.9994347950138708,
+  "radius_only_recovered_fraction": 0.20945298015613367,
+  "max_local_reference_gap_mw": 0.006748447147316483,
+  "certificate_points": 768,
+  "certificate_failed": 0,
+  "hourly_cases": 1728,
+  "electrical_violations": 0,
+  "thermal_violations": 0,
+  "hourly_nlp_success": 561,
+  "hourly_nlp_feasible_accepted": 576,
+  "block6_count": 96,
+  "block6_refinements": 177,
+  "block6_wins": 4,
+  "block6_losses": 8,
+  "ens_reduction_pct": {
+    "adaptive": 28.260452569179765,
+    "block6": 29.02125334801555,
+    "fixed_v065": 0.0,
+    "nonlinear": 28.266900466072865
+  },
+  "external_pandapower_v066_executed": false,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.8"
+}

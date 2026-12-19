@@ -1,0 +1,8 @@
+Initial replay failed at hot/none/nonlinear, hour 41. The preceding
+state had oil=90.3443967533 C and gradient approximately 19.65560363 K;
+zero-load next-step interval enclosure maximum 110.00000038408113 C.
+This exceeded the 110 C threshold even at zero current and interrupted
+execution. No limits were relaxed. All chronological jobs were rerun
+with a 2e-6 pu inward current guard whenever an hourly thermal cap is
+below K_MAX, and a 1e-4 K inward temperature guard for the six-hour LP.
+The original run traceback is retained in initial_failed_run.log.

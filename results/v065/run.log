@@ -1,0 +1,27 @@
+      topology  energised_buses  raw_connected_mw  raw_converged  raw_min_v  raw_max_line_loading  raw_max_trafo_loading  served_mw  cert_min_v  cert_max_line_loading  cert_max_trafo_loading  cert_violation
+         stock               14          44.74215           True   0.922980              0.969588               1.014115  41.599283    0.986711               0.239049                0.860548           False
+        meshed               14          44.74215           True   0.958105              0.513540               0.936852  41.834151    0.984391               0.226678                0.858660           False
+       T1_open                3          20.58405           True   0.992553              0.094762               0.846980  20.584050    0.992553               0.094762                0.846980           False
+       T2_open               11          24.15810           True   0.922980              0.969588               1.014115  21.015233    0.986711               0.239049                0.860548           False
+    T1_restore               14          44.74215          False        NaN                   NaN                    NaN  21.017666    0.969645               0.248764                0.861510           False
+    T2_restore               14          44.74215          False        NaN                   NaN                    NaN  21.020976    0.969051               0.244973                0.861412           False
+   line_2_open                5          40.42305           True   0.992553              0.094762               0.846980  40.423050    0.992553               0.094762                0.846980           False
+line_2_restore               14          44.74215           True   0.896795              0.841592               1.057351  40.830503    0.981841               0.203536                0.861315           False
+      blackout                0           0.00000           True        NaN              0.000000               0.000000   0.000000         NaN               0.000000                0.000000           False
+Certificate audit: 193 failed: 0
+Completed cold none
+Completed cold T1
+Completed cold T2
+Completed cold line
+Completed mild none
+Completed mild T1
+Completed mild T2
+Completed mild line
+Completed hot none
+Completed hot T1
+Completed hot T2
+Completed hot line
+           policy  mean_ens_mwh   peak_hot  peak_oil  electrical_violations  thermal_violations
+static_no_restore    185.944720 102.446646 86.849834                      0                   0
+   static_restore    178.163623 102.446831 86.850718                      0                   0
+  thermal_restore    143.957649 102.473470 86.973026                      0                   0

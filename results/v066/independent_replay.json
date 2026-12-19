@@ -1,0 +1,11 @@
+{
+  "cases": 1728,
+  "failed": 0,
+  "max_voltage_error": 1.0388807487625762e-10,
+  "max_current_error": 8.565996523213215e-11,
+  "max_balance": 3.7341323783071195e-12,
+  "min_oil_margin": -5.89039927945123e-11,
+  "min_hot_margin": -1.9312551557959523e-10,
+  "max_dense_hot": 109.99988887117578,
+  "source_sha256": "90510b1e61a9022734a92ce6483d4b36a2b963565fed21fd1cadaecf134c83b8"
+}

@@ -1,0 +1,55 @@
+Completed ('cold', 'none', 'adaptive')
+Completed ('cold', 'none', 'nonlinear')
+Completed ('cold', 'none', 'block6')
+Completed ('cold', 'T1', 'adaptive')
+Completed ('cold', 'T1', 'nonlinear')
+Completed ('cold', 'T1', 'block6')
+Completed ('cold', 'T2', 'adaptive')
+Completed ('cold', 'T2', 'nonlinear')
+Completed ('cold', 'T2', 'block6')
+Completed ('cold', 'line', 'adaptive')
+Completed ('cold', 'line', 'nonlinear')
+Completed ('cold', 'line', 'block6')
+Completed ('mild', 'none', 'adaptive')
+Completed ('mild', 'none', 'nonlinear')
+Completed ('mild', 'none', 'block6')
+Completed ('mild', 'T1', 'adaptive')
+Completed ('mild', 'T1', 'nonlinear')
+Completed ('mild', 'T1', 'block6')
+Completed ('mild', 'T2', 'adaptive')
+Completed ('mild', 'T2', 'nonlinear')
+Completed ('mild', 'T2', 'block6')
+Completed ('mild', 'line', 'adaptive')
+Completed ('mild', 'line', 'nonlinear')
+Completed ('mild', 'line', 'block6')
+Completed ('hot', 'none', 'adaptive')
+Completed ('hot', 'none', 'nonlinear')
+Completed ('hot', 'none', 'block6')
+Completed ('hot', 'T1', 'adaptive')
+Completed ('hot', 'T1', 'nonlinear')
+Completed ('hot', 'T1', 'block6')
+Completed ('hot', 'T2', 'adaptive')
+Completed ('hot', 'T2', 'nonlinear')
+Completed ('hot', 'T2', 'block6')
+Completed ('hot', 'line', 'adaptive')
+Completed ('hot', 'line', 'nonlinear')
+Completed ('hot', 'line', 'block6')
+    policy  mean_ens_mwh   peak_hot  peak_oil    seconds
+  adaptive    103.274566 109.999555 92.309513  78.404930
+    block6    102.179335 109.997100 92.491068 192.664159
+fixed_v065    143.957649 102.473470 86.973026   0.000000
+ nonlinear    103.265283 109.999987 92.305310  85.074858
+policy           adaptive      block6  fixed_v065   nonlinear
+weather event                                                
+cold    T1     160.040965  160.095908  196.713268  160.009573
+        T2     158.863031  158.927540  196.313863  158.831516
+        line    30.550717   30.605648   67.130570   30.519417
+        none    24.781558   24.837836   61.172682   24.751469
+hot     T1     187.942832  184.152216  235.624527  187.978211
+        T2     187.377025  184.783803  236.076453  187.404066
+        line    60.006630   56.759320  109.305950   60.048431
+        none    55.488572   51.660866  103.824088   55.528742
+mild    T1     160.047433  160.060320  196.713268  160.009573
+        T2     158.863318  158.891101  196.313863  158.831516
+        line    30.550861   30.576456   67.130570   30.519417
+        none    24.781846   24.801002   61.172682   24.751469

@@ -1,0 +1,70 @@
+static_cases 72
+centered_audit 768
+Completed ('cold', 'none', 'adaptive')
+Completed ('cold', 'none', 'nonlinear')
+Completed ('cold', 'none', 'block6')
+Completed ('cold', 'T1', 'adaptive')
+Completed ('cold', 'T1', 'nonlinear')
+Completed ('cold', 'T1', 'block6')
+Completed ('cold', 'T2', 'adaptive')
+Completed ('cold', 'T2', 'nonlinear')
+Completed ('cold', 'T2', 'block6')
+Completed ('cold', 'line', 'adaptive')
+Completed ('cold', 'line', 'nonlinear')
+Completed ('cold', 'line', 'block6')
+Completed ('mild', 'none', 'adaptive')
+Completed ('mild', 'none', 'nonlinear')
+Completed ('mild', 'none', 'block6')
+Completed ('mild', 'T1', 'adaptive')
+Completed ('mild', 'T1', 'nonlinear')
+Completed ('mild', 'T1', 'block6')
+Completed ('mild', 'T2', 'adaptive')
+Completed ('mild', 'T2', 'nonlinear')
+Completed ('mild', 'T2', 'block6')
+Completed ('mild', 'line', 'adaptive')
+Completed ('mild', 'line', 'nonlinear')
+Completed ('mild', 'line', 'block6')
+Completed ('hot', 'none', 'adaptive')
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/mnt/data/GridTherm_v066/GridTherm/src/gridtherm/cigre_opf_study.py", line 63, in replay
+    st=time.perf_counter();c=circuit(top);k=np.array([cap(state[i],a[t],av,True) for i,av in enumerate(top.transformers)]);lim=c.limit.copy();lim[:4]=np.repeat(k,2);f,m=adaptive(d[t],top,lim);nlp=dict(success=True,accepted=True)
+                                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/GridTherm_v066/GridTherm/src/gridtherm/cigre_study.py", line 56, in cap
+    if not safe(lo):raise RuntimeError('initial thermal state already infeasible')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: initial thermal state already infeasible
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/data/GridTherm_v066/GridTherm/src/gridtherm/cigre_opf_study.py", line 86, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/GridTherm_v066/GridTherm/src/gridtherm/cigre_opf_study.py", line 81, in main
+    for j,rows in zip(todo,pool.map(replay,todo)):
+                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: initial thermal state already infeasible

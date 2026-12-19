@@ -1,0 +1,17 @@
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+..........................F                                              [100%]
+=================================== FAILURES ===================================
+_____________________ test_guarded_cap_at_thermal_boundary _____________________
+
+    def test_guarded_cap_at_thermal_boundary():
+        from gridtherm.cigre_opf_study import guarded_cap
+        from gridtherm.cigre_study import cap
+>       state=np.array([89.,19.]);a=36.;k=guarded_cap(state,a,True);assert 0<k<=cap(state,a,True);end,oil,hot=thermal_step(state,k+1e-7,a,True);assert hot<=110 and oil<=95
+                                                                                ^^^^^^^^^^^^^^^^^
+E       TypeError: cap() missing 1 required positional argument: 'dynamic'
+
+tests/test_v066.py:53: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_v066.py::test_guarded_cap_at_thermal_boundary - TypeError: cap() missing 1 required positional argument: 'dynamic'
+1 failed, 170 passed in 15.69s

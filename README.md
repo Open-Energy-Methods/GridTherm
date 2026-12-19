@@ -1,20 +1,32 @@
-# GridTherm v0.6.4 — Conditional capacity value and correlated risk
+# GridTherm v0.6.6 — Operating-point-centred electrothermal AC OPF
 
-Independent Open Energy Methods research prototype using public transformer experiments and a synthetic distribution network. No affiliation with KTH, READY, SINTEF or the data authors. AI-assisted implementation and analysis; independently review before external submission. Not an operational asset rating, field reliability assessment or capacity accreditation tool.
+Independent Open Energy Methods research prototype using public transformer experiments and synthetic/benchmark networks. No affiliation with KTH, READY, SINTEF, CIGRE or pandapower. AI-assisted implementation and analysis; independently review before external submission. Not an operational asset rating or capacity accreditation tool.
 
 ## Latest research
 
-Risk-equivalent load and ideal local firm-supply estimates from 24 paired synthetic annual trajectories per outage model; 128-year decomposition separating shared asset stress from its alignment with demand and ambient weather; parameter sensitivity and annual-block tail uncertainty. Prior source code, datasets and results are retained. See [capacity value report](research/capacity_value_report.md) and [previous chronological reliability report](research/chronological_reliability_report.md).
+A generalized operating-point-centred AC restriction for the reconstructed CIGRE MV network, feasible local nonlinear OPF reference, and six-hour joint electrical/thermal planning. See [derivation and qualification](research/cigre_adaptive_opf_report.md). Prior releases preserved, including [v0.6.5](research/frozen_v065/README.md), [capacity value](research/capacity_value_report.md) and [chronological reliability](research/chronological_reliability_report.md).
+
+The user-run native CIGRE v0.6.5 audit reported 204/204 passes; raw external evidence has not yet been received. External pandapower replay of the new schedules is provided separately and remains pending. Internal replay uses two numerical methods for the same circuit.
 
 ## Reproduction
 
+Use a dedicated virtual environment and the pinned test dependencies; avoid modifying global Python.
+
 ```sh
 python -m pip install -e '.[test]'
-sha256sum -c research/freeze_manifest_v064.sha256
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m gridtherm.capacity_value --years 24 --weather-years 128
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m gridtherm.capacity_refine
-python -m gridtherm.capacity_tail
+python -m pip check
 python -m pytest -q
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m gridtherm.cigre_opf_study --workers 4
+python -m gridtherm.cigre_opf_ablation
+python -m gridtherm.cigre_opf_verify
+python -m gridtherm.cigre_opf_review
 ```
 
-Run from the project root. Unchanged baseline rows are reused from the included v0.6.3 results; the original simulation can be regenerated with `python -m gridtherm.reliability --years 128`. Previous manifests apply to their original release. External PRAS, RTS-GMLC, pandapower, CIGRE and Alliander comparisons remain pending, as do independent SINTEF experimental data and manufacturer configurations. No GitHub publication is implied.
+For optional external verification in a compatible isolated environment:
+
+```sh
+python -m pip install -e '.[test,benchmark]'
+python -m gridtherm.cigre_opf_external
+```
+
+The external runner reads frozen hourly schedules, writes only to `external_benchmarks/cigre_v066`, and exits nonzero on any failed comparison. All results are deterministic scenario studies, not operational ratings or annual reliability estimates. Execution time columns are machine-dependent. The SHA-256 manifest `research/freeze_manifest_v066.sha256` covers this snapshot excluding itself. Prior results retained. Independent RTS-GMLC, PRAS, Alliander, SINTEF and manufacturer data remain outstanding. No GitHub publication implied.
