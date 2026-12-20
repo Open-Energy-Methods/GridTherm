@@ -1,0 +1,113 @@
+{
+  "phase": "v0.7.0-E",
+  "frozen_manifest_sha256": "8812f9495284f61f94d85d7e9d01355eefaeec841c4478534edc81dd19da1000",
+  "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+  "pras_samples_D": 1024,
+  "state": "execution_complete_review_required",
+  "publication": "not performed",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "pytest": "8.3.5",
+    "pluggy": "1.5.0",
+    "pandapower": "3.3.0"
+  },
+  "regression": "passed",
+  "A": "reported raw evidence verified",
+  "B": "reported raw evidence verified",
+  "C_initial": {
+    "within_3se": 9,
+    "unresolved_zero_variance": 2,
+    "investigate": 1
+  },
+  "C_final": {
+    "within_3se": 12
+  },
+  "rts_sources": {
+    "SourceData/bus.csv": {
+      "git_blob": "0295a8c5d6634874d9253b2222d9fb995e65bcba",
+      "sha256": "cec3f776222812d43eaeaf7ac85b577719dc565f354a04e120c12a647ddb710e",
+      "bytes": 7003
+    },
+    "SourceData/gen.csv": {
+      "git_blob": "f7811443081656378ff00a15578129d73e83f048",
+      "sha256": "988466f29132b73739de60c9204dd4a2a9ceb0adf572e5966c086611272f4068",
+      "bytes": 32451
+    },
+    "SourceData/branch.csv": {
+      "git_blob": "ab9e5a6b7f38ed74e0b8f035333b6a6776f05163",
+      "sha256": "e92d16d13b1c5d2899f7871c0c99c3eb94605528beef157bf9e1ccbcffe5ef4e",
+      "bytes": 7142
+    },
+    "SourceData/dc_branch.csv": {
+      "git_blob": "8b41a6cc961b2e695f141c4f9b318aae66534e85",
+      "sha256": "2b7d81cd1245294e15f0a202882a1375be34723e89c448009d3fc957ce457be8",
+      "bytes": 1355
+    },
+    "SourceData/storage.csv": {
+      "git_blob": "f1cb781187d80dcb7f9e6435ad1c038c5c60b2b5",
+      "sha256": "cc55c4b02f7595ab77399075c721e31da748f29482c7d78319c4f1530bf4b82c",
+      "bytes": 1313
+    },
+    "timeseries_data_files/Load/DAY_AHEAD_regional_Load.csv": {
+      "git_blob": "6f0ef99beb7fd06fd9aecbfd8eb73d2e9393742e",
+      "sha256": "7a9470d32d49068a91334cb36db54cceb2feb5cb1f702b0fa0847af8bac6cf21",
+      "bytes": 423702
+    },
+    "timeseries_data_files/Hydro/DAY_AHEAD_hydro.csv": {
+      "git_blob": "4cf7409e7733faba4ac705c88e2273b8e7af02c3",
+      "sha256": "4030660920df850138472c5561322c71e5037813c8e3232d3f9bde512a40606d",
+      "bytes": 934239
+    },
+    "timeseries_data_files/PV/DAY_AHEAD_pv.csv": {
+      "git_blob": "ee97be0fd5f28c4a550db46d70b46f9d9e52a934",
+      "sha256": "bfede6e558df5ea0f244b6326940a4ee0b95138643aa8a062897c67134c9c185",
+      "bytes": 842651
+    },
+    "timeseries_data_files/RTPV/DAY_AHEAD_rtpv.csv": {
+      "git_blob": "88be578bd0fa017d0226b16df07bc52b6a94ac97",
+      "sha256": "13a6933c2e0a513e1a453143876dadef6977e6add7701a21f56fe6a753afce42",
+      "bytes": 935828
+    },
+    "timeseries_data_files/WIND/DAY_AHEAD_wind.csv": {
+      "git_blob": "371ff67e69bca9bfca861c0539be2da7c964cf81",
+      "sha256": "6a1a8dc7d10a518523b3b319902ecc1ca1c400223832b26c6edb3a6e69d01dbc",
+      "bytes": 279519
+    }
+  },
+  "D_electrical": {
+    "cases": 305,
+    "passed": 305,
+    "failed": 0,
+    "pandapower": "3.3.0",
+    "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+    "source_sha256": {
+      "sample.csv": "9ea5836e43e36a0600f3aafbf8effeef31bf8a6ff5a9819fe8879b87cfe43e59"
+    },
+    "csv_sha256": "3ce3865604a6043204e9b7e94822837c5044d006062f29261de9ac1e5f0952fe",
+    "maximum_errors": {
+      "voltage_error_pu": 1.4529346133522618e-11,
+      "current_error_pu": 8.809374063556419e-11,
+      "slack_p_error_mw": 1.6559198456889135e-10,
+      "slack_q_error_mvar": 2.649597874437859e-09
+    }
+  },
+  "D_exact": "passed",
+  "D_capacity_screen": {
+    "rows": 36,
+    "unique_configurations": 28,
+    "samples_per_configuration": 1024,
+    "eue_status": {
+      "within_3se": 28
+    },
+    "lole_status": {
+      "within_3se": 28
+    },
+    "interpretation": "risk-at-candidate screening; not independent PRAS root validation"
+  },
+  "frozen_hashes_after": 608
+}

@@ -1,0 +1,20 @@
+{
+  "execution": "Full pinned upstream CSVs retrieved and evaluated in JavaScript connector runtime; Python independent reproduction pending",
+  "commit": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "hours": 8784,
+  "counts": {"buses":73,"ac_branches":120,"generator_records":158,"conventional_generators":73,"deterministic_profile_units":80,"interarea_ac_ties":5},
+  "thermal_capacity_mw": 8076,
+  "thermal_capacity_by_area_mw": [2718,2683,2675],
+  "total_load_mwh": 37655798.89839601,
+  "peak_load_mw": 8191.835957,
+  "peak_net_load_mw": 6227.784089,
+  "profile_audit": [{"type":"Hydro","units":20,"energy_mwh":4082079.0000008075},{"type":"PV","units":25,"energy_mwh":3751617.9999999795},{"type":"RTPV","units":31,"energy_mwh":2147794.7000000514},{"type":"Wind","units":4,"energy_mwh":7149382.399999975}],
+  "max_profile_nameplate_excess_mw":0,
+  "max_for_mttf_mttr_error":0,
+  "copt_probability_mass":1.0000000000000004,
+  "samples":256,
+  "seed":650703,
+  "exact":[{"scale":1,"eue":0.2338093194008845,"lole":0.001898082129418128},{"scale":1.15,"eue":320.747462887498,"lole":1.779779116133431},{"scale":1.25,"eue":9370.837430254125,"lole":35.44156643765274}],
+  "metric_order":["copper_eue","copper_lole","network_eue","network_lole","isolated_eue","isolated_lole"],
+  "results":[{"scale":1,"mean":[0,0,0,0,1876.3413106445316,15.828125],"se":[0,0,0,0,157.49927066100983,1.00525912957097],"paired_network_penalty":{"mean":0,"se":0}},{"scale":1.15,"mean":[293.0346595656236,1.703125,296.4561454609361,1.73828125,29495.55509311968,169.63671875],"se":[52.016904779056546,0.19067722685388067,52.08130341476741,0.1936279993719353,1069.167482725825,3.951655644818892],"paired_network_penalty":{"mean":3.4214858953124736,"se":1.7073350080574794}},{"scale":1.25,"mean":[8884.030039902345,34.41796875,9049.532423481449,35.39453125,117438.92113764993,460.1640625],"se":[385.11803312931755,0.9766285210526187,392.68319550469585,1.0291340617385494,2195.5454610922875,4.357568757288229],"paired_network_penalty":{"mean":165.50238357910138,"se":29.761374752006034}}]
+}

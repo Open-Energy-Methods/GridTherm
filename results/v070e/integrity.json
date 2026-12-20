@@ -1,0 +1,17 @@
+{
+  "previous_manifest_entries_verified": 573,
+  "historical_reported_source_hashes_match": {
+    "A": {
+      "stress_sample.csv": true,
+      "annual_sample.csv": true,
+      "episode_sample.csv": true
+    },
+    "B": {
+      "sample.csv": true
+    }
+  },
+  "new_tests": 8,
+  "full_regression_passes": 235,
+  "actual_external_evidence": "not available in this runtime",
+  "publication": "not performed"
+}

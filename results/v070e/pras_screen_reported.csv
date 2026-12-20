@@ -1,0 +1,25 @@
+stage,scale,mode,metric,python,python_se,pras,pras_se,combined_z,rounded_exact_copper,cross_software_status,exact_reference_status,evidence_class
+initial,1.00,copper,eue,0.000000,0.000000,0.782227,0.777354,1.006268,0.233866,within_3se,unresolved_rare_event,user-reported console aggregate; raw evidence pending audit
+initial,1.00,copper,lole,0.000000,0.000000,0.006836,0.005939,1.150975,0.001886,within_3se,unresolved_rare_event,user-reported console aggregate; raw evidence pending audit
+initial,1.00,network,eue,0.000000,0.000000,0.000000,0.000000,NaN,NaN,unresolved_zero_variance,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+initial,1.00,network,lole,0.000000,0.000000,0.000000,0.000000,NaN,NaN,unresolved_zero_variance,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+initial,1.15,copper,eue,200.203125,36.443103,331.429688,35.300966,2.586400,321.051145,within_3se,investigate / within_3se,user-reported console aggregate; raw evidence pending audit
+initial,1.15,copper,lole,1.265625,0.144970,1.819336,0.108428,3.058629,1.777867,investigate,investigate / within_3se,user-reported console aggregate; raw evidence pending audit
+initial,1.15,network,eue,203.378906,38.348294,296.970703,24.584181,2.054620,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+initial,1.15,network,lole,1.269531,0.146466,1.778320,0.107433,2.801043,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+initial,1.25,copper,eue,8581.621094,358.760746,9508.393555,220.008910,2.202154,9376.125302,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+initial,1.25,copper,lole,33.980469,0.948141,36.025391,0.501749,1.906299,35.446912,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+initial,1.25,network,eue,8709.093750,364.907524,9605.507812,211.204027,2.126111,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+initial,1.25,network,lole,34.906250,0.991815,36.807617,0.519307,1.698342,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+final,1.00,copper,eue,0.075928,0.070189,0.354492,0.234104,1.139791,0.233866,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+final,1.00,copper,lole,0.000977,0.000598,0.003174,0.001708,1.213910,0.001886,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+final,1.00,network,eue,0.075928,0.070189,0.165283,0.119720,0.643874,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+final,1.00,network,lole,0.000977,0.000598,0.002441,0.001291,1.029295,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+final,1.15,copper,eue,326.174072,13.937635,323.787842,13.966448,-0.120937,321.051145,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+final,1.15,copper,lole,1.790283,0.052165,1.817871,0.051481,0.376418,1.777867,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+final,1.15,network,eue,332.025391,14.220239,314.004395,13.433805,-0.921212,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+final,1.15,network,lole,1.836670,0.054028,1.781982,0.052065,-0.728853,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+final,1.25,copper,eue,9258.692627,104.013232,9496.861816,104.465832,1.615612,9376.125302,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+final,1.25,copper,lole,34.899170,0.243648,35.740234,0.248067,2.418875,35.446912,within_3se,within_3se / within_3se,user-reported console aggregate; raw evidence pending audit
+final,1.25,network,eue,9410.137207,106.500467,9597.832275,106.975180,1.243422,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit
+final,1.25,network,lole,35.826660,0.255998,36.572266,0.263542,2.029361,NaN,within_3se,no_exact_network_reference,user-reported console aggregate; raw evidence pending audit

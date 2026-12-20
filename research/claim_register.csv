@@ -1,0 +1,24 @@
+id,claim,result,source,evidence_class,limitation
+GT-E01,2024 dataset completeness,8592 recorded hourly timestamps; 192 missing timestamps; 1162 missing force observations,research/pilot_report.md,retrospective data audit,No imputed ground truth or blind validation
+GT-E02,Thermal surrogate conditioning,Local Jacobian condition number 211562.4 to 53.90; near unchanged holdout RMSE,research/reduction_report.md,development holdout,Not global identifiability or reciprocal physical network
+GT-E03,Thermal prediction uncertainty,24 h scaled marginal coverage 88.8%; 168 h 81.5%,research/qualification_v042.md,retrospective development,Not joint coverage or operational forecast validation
+GT-E04,Controlled sensing,DP72 loss/hour 0.015483 vs daily 0.027700 in illustrative scenario,research/sequential_optimisation_report.md,retrospective decision experiment,Hypothetical threshold/cost and approximate belief model
+GT-E05,Centered AC restriction,Sufficient local contraction and self-mapping bound with numerical replay,research/cigre_adaptive_opf_report.md,mathematical and numerical,Not interval arithmetic or global OPF optimality
+GT-E06,Annual ranked dispatch,Static EENS 3624.106 vs head 10754.206; same LOLE 2508 h,results/v069/policy_summary.csv,synthetic four-year mean,Policy and scenario dependence
+GT-E07,Signed-seed recovery,77 to 110 feasible stress cases /126; 16 unresolved,results/v070a/stress.csv,internal numerical experiment,Bounded search does not prove infeasibility
+GT-E08,Annual seed recovery negative result,Mean EENS 2320.964 to 2350.022; LOLE 149 to 146.75,results/v070a/annual.csv,synthetic four paired years,Do not promote candidate to default
+GT-E09,Matched MPC,Six 24-hour episodes; recovered ranked 75.09 vs MPC 72.61 MWh ENS,results/v070a/episode.csv,limited policy comparison,Unequal terminal SOC; not full-year MPC
+GT-E10,Exact conditional outage law,P(A)=0.05315246657; mean simultaneous outage 4.646338 h,results/v070b/exact_path.csv,exact finite-state model,Synthetic rates and warm-up; cumulative not consecutive hours
+GT-E11,Conditional tail efficiency,SE 0.199137 to 0.017759 h at equal sample counts,results/v070b/count_estimates.csv,Markov-only experiment,Not overall EENS variance reduction
+GT-E12,Full-network variance negative result,Conditional EENS SE 302.77 vs ordinary 273.62 MWh,research/cigre_chronological_sampling_report.md,small synthetic pilot,8 per stratum; Neyman allocation diagnostic only
+GT-E13,Weather effect inconclusive,"32 pairs +174.57 MWh; approximate 95% interval [-216.42,565.56]",results/v070b/convergence.csv,paired synthetic study,128 years target outstanding
+GT-E14,RTS exact copperplate,Unrounded original/+15%/+25% EUE 0.233809/320.747463/9370.837430,results/v070c/source_connector_results.json,full pinned input analytical reference,Reduced model; fixed profile year
+GT-E15,PRAS convergence screen,Initial 9/12 within 3 SE; final 12/12; max |z| 2.418875,results/v070e/pras_screen_reported.csv,reported external; raw pending audit,Not holdout or equivalence proof; base rare event imprecise
+GT-E16,Exact RTS capacity credit,400 MW outage unit EFC 289.406/319.012 MW; scaled wind EFC 20.756/24.440,results/v070d/rts_exact_connector.csv,analytical connector reference,Full-profile Python replay pending; no industry accreditation
+GT-E17,CIGRE storage sensitivity negative result,Double-power EENS 2587.114 vs nominal 2320.964 MWh,results/v070d/cigre_storage_annual.csv,four paired synthetic years,Joint power/inverter change; policy sensitivity not inherent physical penalty
+GT-E18,Locational ELCC,EENS roots 3.100/0.976/4.499 MW at buses 1/10/12,results/v070d/cigre_crossings.csv,interpolated exploratory crossings,Four years; bootstrap not population guarantee
+GT-E19,Dedicated backup comparator,Shared-weather bus 1 island-capable 5.804 MW; others unbracketed,results/v070d/cigre_crossings.csv,monotone frozen-trajectory comparator,Not AC injection or validated islanding
+GT-E20,Grid-dependent EFC unresolved,Nonmonotone or unbracketed original curves,results/v070d/cigre_crossings.csv,negative result,No EFC estimate or monotone causal repair
+GT-E21,D independent internal replay,305 samples; 9480 hours; max voltage error 1.456e-11 p.u.,results/v070d/audit.json,internal numerical verification,External D replay pending
+GT-E22,A/B external reported comparison,1159 and 127 passed with source and CSV hashes reported,research/v070abc_external_execution_report.json,reported external; raw pending audit,Sampled AC numerical verification only
+GT-E23,Publication status,Public v0.6.9 main 26ee8ae; candidate E local,README.md,repository baseline,No Git push or authorisation for publication

@@ -1,0 +1,21 @@
+{
+  "version": "0.7.0a1",
+  "baseline_commit": "26ee8aebbdf32ec9abd4e377048ee882a2ff183e",
+  "annual_replicates": 4,
+  "annual_mode": "shared_weather",
+  "warm_hours": 720,
+  "stress_cases": 126,
+  "episode_hours": 24,
+  "episode_initial_soc": 0.0,
+  "episode_start": 24,
+  "episode_end_exclusive": 48,
+  "mpc_horizon": 3,
+  "flexible_task_disabled": true,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "numba": "0.65.1",
+  "external_pandapower": false
+}

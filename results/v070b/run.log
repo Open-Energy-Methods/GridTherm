@@ -1,0 +1,49 @@
+exact finite rare-event probability 0.053152466570165396
+is (1, 0) elapsed 21.2
+is (2, 0) elapsed 21.3
+is (0, 0) elapsed 21.8
+is (3, 0) elapsed 27.0
+is (4, 0) elapsed 27.1
+is (5, 0) elapsed 27.3
+is (7, 0) elapsed 32.6
+is (6, 0) elapsed 32.7
+is (0, 1) elapsed 33.9
+is (1, 1) elapsed 39.0
+is (2, 1) elapsed 39.2
+is (3, 1) elapsed 39.6
+is (4, 1) elapsed 44.6
+is (5, 1) elapsed 45.5
+is (6, 1) elapsed 45.5
+is (7, 1) elapsed 50.3
+ordinary (16, 'shared_weather', 'storage_PQ') elapsed 51.0
+ordinary (16, 'matched_constant', 'storage_PQ') elapsed 51.3
+ordinary (17, 'matched_constant', 'storage_PQ') elapsed 55.6
+ordinary (18, 'matched_constant', 'storage_PQ') elapsed 56.6
+ordinary (17, 'shared_weather', 'storage_PQ') elapsed 56.9
+ordinary (18, 'shared_weather', 'storage_PQ') elapsed 62.0
+ordinary (19, 'matched_constant', 'storage_PQ') elapsed 62.3
+ordinary (19, 'shared_weather', 'storage_PQ') elapsed 62.5
+ordinary (21, 'matched_constant', 'storage_PQ') elapsed 68.0
+ordinary (20, 'matched_constant', 'storage_PQ') elapsed 68.2
+ordinary (20, 'shared_weather', 'storage_PQ') elapsed 68.3
+ordinary (22, 'matched_constant', 'storage_PQ') elapsed 73.3
+ordinary (21, 'shared_weather', 'storage_PQ') elapsed 73.7
+ordinary (22, 'shared_weather', 'storage_PQ') elapsed 74.2
+ordinary (23, 'matched_constant', 'storage_PQ') elapsed 79.3
+ordinary (23, 'shared_weather', 'storage_PQ') elapsed 79.6
+ordinary (24, 'matched_constant', 'storage_PQ') elapsed 80.6
+ordinary (25, 'matched_constant', 'storage_PQ') elapsed 85.3
+ordinary (24, 'shared_weather', 'storage_PQ') elapsed 85.8
+ordinary (25, 'shared_weather', 'storage_PQ') elapsed 86.7
+ordinary (26, 'shared_weather', 'storage_PQ') elapsed 90.6
+ordinary (26, 'matched_constant', 'storage_PQ') elapsed 91.1
+ordinary (27, 'matched_constant', 'storage_PQ') elapsed 92.4
+ordinary (27, 'shared_weather', 'storage_PQ') elapsed 95.7
+ordinary (28, 'matched_constant', 'storage_PQ') elapsed 96.8
+ordinary (28, 'shared_weather', 'storage_PQ') elapsed 98.0
+ordinary (29, 'matched_constant', 'storage_PQ') elapsed 101.6
+ordinary (29, 'shared_weather', 'storage_PQ') elapsed 102.5
+ordinary (30, 'matched_constant', 'storage_PQ') elapsed 104.7
+ordinary (30, 'shared_weather', 'storage_PQ') elapsed 107.0
+ordinary (31, 'matched_constant', 'storage_PQ') elapsed 107.6
+ordinary (31, 'shared_weather', 'storage_PQ') elapsed 109.2

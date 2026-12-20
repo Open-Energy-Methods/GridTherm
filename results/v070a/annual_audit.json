@@ -1,0 +1,14 @@
+[
+  {
+    "rep": 0,
+    "mode": "shared_weather",
+    "policy": "ranked_seed_070a",
+    "hours": 9480,
+    "oil_error": 2.7283135750622023e-09,
+    "hot_error": 1.891265810627374e-09,
+    "soc_error": 0.0,
+    "active_injection_error": 1.4210854715202004e-14,
+    "balance": 7.748403217439913e-09,
+    "current_error": 3.2860825172065233e-11
+  }
+]

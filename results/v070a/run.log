@@ -1,0 +1,11 @@
+stress complete 126
+annual complete 2
+annual complete 1
+annual complete 0
+annual complete 3
+episode complete ('cold', 'none')
+episode complete ('mild', 'T2')
+episode complete ('cold', 'T1')
+episode complete ('hot', 'none')
+episode complete ('hot', 'line')
+episode complete ('hot', 'T1')

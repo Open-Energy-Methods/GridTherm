@@ -1,0 +1,68 @@
+{
+  "evidence_class": "user-reported execution summaries; raw CSV and Julia environment files remain on user PC",
+  "published_baseline": "26ee8aebbdf32ec9abd4e377048ee882a2ff183e",
+  "regression": {
+    "tests": 220,
+    "seconds": 80.54
+  },
+  "pandapower": "3.3.0",
+  "A": {
+    "cases": 1159,
+    "passed": 1159,
+    "source_sha256": {
+      "stress_sample.csv": "8e39977e2a70a543641f4b901d7d7f853ba886649bece9331639fc691b575227",
+      "annual_sample.csv": "5b30c2b1eec2b0945ca206d2e4eb941f129ac2e65bc442bdfdc8f80e6664b4cd",
+      "episode_sample.csv": "ff43a1fb553ca27ff3a895782c4ab8eabca516508442aa275f8389f4f66bfcbd"
+    },
+    "csv_sha256": "a1d46d93df0396d6d6135c5b3728b8b8c62714d769540265cf2b1130af013b23",
+    "maxima": [
+      7.086938841825238e-11,
+      1.4670592171639463e-10,
+      5.04817521118639e-10,
+      3.120238289966437e-09
+    ]
+  },
+  "B": {
+    "cases": 127,
+    "passed": 127,
+    "source_sha256": {
+      "sample.csv": "a06520012ef392ecf530e09f1a8283f93ce20f035622e19f1bade878fbb610c8"
+    },
+    "csv_sha256": "747e092b5164caa63f4fb6977af824d457ab53fdef020e5ed6ea06bd5772be87",
+    "maxima": [
+      2.277129916133776e-11,
+      4.8335981051028654e-11,
+      8.212452939915238e-11,
+      8.84844197912571e-10
+    ]
+  },
+  "maxima_order": [
+    "voltage_pu",
+    "current_pu",
+    "slack_p_mw",
+    "slack_q_mvar"
+  ],
+  "C": {
+    "julia": "1.13.3",
+    "pras": "0.9.0",
+    "initial_python": 256,
+    "initial_pras": 1024,
+    "final_python": 4096,
+    "final_pras": 4096,
+    "configurations": 6,
+    "initial_status": {
+      "within_3se": 9,
+      "investigate": 1,
+      "zero_variance": 2
+    },
+    "final_status": {
+      "within_3se": 12,
+      "investigate": 0
+    },
+    "max_abs_z": 2.418875,
+    "exact_reference_checks": 12,
+    "exact_reference_status": "all within 3se per reported runner",
+    "warning": "seeded convergence extension, not independent holdout; original demand rare-event precision remains limited",
+    "pinned_source_commit": "3ece0d3725c844056132393ee252b3083dd4eab4"
+  }
+}

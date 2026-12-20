@@ -1,0 +1,121 @@
+{
+  "commit": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "hours": 8784,
+  "samples": 4096,
+  "seed": 650704,
+  "sources": {
+    "SourceData/bus.csv": {
+      "git_blob": "0295a8c5d6634874d9253b2222d9fb995e65bcba",
+      "sha256": "cec3f776222812d43eaeaf7ac85b577719dc565f354a04e120c12a647ddb710e",
+      "bytes": 7003
+    },
+    "SourceData/gen.csv": {
+      "git_blob": "f7811443081656378ff00a15578129d73e83f048",
+      "sha256": "988466f29132b73739de60c9204dd4a2a9ceb0adf572e5966c086611272f4068",
+      "bytes": 32451
+    },
+    "SourceData/branch.csv": {
+      "git_blob": "ab9e5a6b7f38ed74e0b8f035333b6a6776f05163",
+      "sha256": "e92d16d13b1c5d2899f7871c0c99c3eb94605528beef157bf9e1ccbcffe5ef4e",
+      "bytes": 7142
+    },
+    "SourceData/dc_branch.csv": {
+      "git_blob": "8b41a6cc961b2e695f141c4f9b318aae66534e85",
+      "sha256": "2b7d81cd1245294e15f0a202882a1375be34723e89c448009d3fc957ce457be8",
+      "bytes": 1355
+    },
+    "SourceData/storage.csv": {
+      "git_blob": "f1cb781187d80dcb7f9e6435ad1c038c5c60b2b5",
+      "sha256": "cc55c4b02f7595ab77399075c721e31da748f29482c7d78319c4f1530bf4b82c",
+      "bytes": 1313
+    },
+    "timeseries_data_files/Load/DAY_AHEAD_regional_Load.csv": {
+      "git_blob": "6f0ef99beb7fd06fd9aecbfd8eb73d2e9393742e",
+      "sha256": "7a9470d32d49068a91334cb36db54cceb2feb5cb1f702b0fa0847af8bac6cf21",
+      "bytes": 423702
+    },
+    "timeseries_data_files/Hydro/DAY_AHEAD_hydro.csv": {
+      "git_blob": "4cf7409e7733faba4ac705c88e2273b8e7af02c3",
+      "sha256": "4030660920df850138472c5561322c71e5037813c8e3232d3f9bde512a40606d",
+      "bytes": 934239
+    },
+    "timeseries_data_files/PV/DAY_AHEAD_pv.csv": {
+      "git_blob": "ee97be0fd5f28c4a550db46d70b46f9d9e52a934",
+      "sha256": "bfede6e558df5ea0f244b6326940a4ee0b95138643aa8a062897c67134c9c185",
+      "bytes": 842651
+    },
+    "timeseries_data_files/RTPV/DAY_AHEAD_rtpv.csv": {
+      "git_blob": "88be578bd0fa017d0226b16df07bc52b6a94ac97",
+      "sha256": "13a6933c2e0a513e1a453143876dadef6977e6add7701a21f56fe6a753afce42",
+      "bytes": 935828
+    },
+    "timeseries_data_files/WIND/DAY_AHEAD_wind.csv": {
+      "git_blob": "371ff67e69bca9bfca861c0539be2da7c964cf81",
+      "sha256": "6a1a8dc7d10a518523b3b319902ecc1ca1c400223832b26c6edb3a6e69d01dbc",
+      "bytes": 279519
+    }
+  },
+  "profiles": [
+    {
+      "file": "timeseries_data_files/Hydro/DAY_AHEAD_hydro.csv",
+      "units": 20,
+      "energy_mwh": 4082078.9999999995,
+      "max_over_nameplate_mw": 0.0
+    },
+    {
+      "file": "timeseries_data_files/PV/DAY_AHEAD_pv.csv",
+      "units": 25,
+      "energy_mwh": 3751618.0,
+      "max_over_nameplate_mw": 0.0
+    },
+    {
+      "file": "timeseries_data_files/RTPV/DAY_AHEAD_rtpv.csv",
+      "units": 31,
+      "energy_mwh": 2147794.7,
+      "max_over_nameplate_mw": 0.0
+    },
+    {
+      "file": "timeseries_data_files/WIND/DAY_AHEAD_wind.csv",
+      "units": 4,
+      "energy_mwh": 7149382.4,
+      "max_over_nameplate_mw": 0.0
+    }
+  ],
+  "exact": [
+    {
+      "scale": 1.0,
+      "eue": 0.23380931940088456,
+      "lole": 0.0018980821294181367
+    },
+    {
+      "scale": 1.15,
+      "eue": 320.74746288749895,
+      "lole": 1.779779116133439
+    },
+    {
+      "scale": 1.25,
+      "eue": 9370.837430254165,
+      "lole": 35.441566437652746
+    }
+  ],
+  "rounded_exact": [
+    {
+      "scale": 1.0,
+      "eue": 0.2338657872563363,
+      "lole": 0.0018864358642213832
+    },
+    {
+      "scale": 1.15,
+      "eue": 321.0511450798827,
+      "lole": 1.7778674467912503
+    },
+    {
+      "scale": 1.25,
+      "eue": 9376.125301835196,
+      "lole": 35.446911522122434
+    }
+  ],
+  "peak_load_mw": 8191.835957,
+  "total_load_mwh": 37655798.8983961,
+  "capacity_mw": 8076.0
+}

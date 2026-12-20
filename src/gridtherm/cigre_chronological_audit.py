@@ -1,0 +1,35 @@
+"""Independent root/thermal replays of a predeclared path from each stratum."""
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from .cigre_chronological_is import trajectory_is,WARM
+from .cigre_reliability_refine import matrices,simulate69,sample_row,ETA,SMAX
+from .cigre_reliability import topology,OIL_MAX,HOT_MAX
+from .cigre_mv import circuit,solve,VMIN,VMAX
+from .cigre_study import thermal_step
+from .network_dispatch import steady_rises
+from .cigre_reliability_audit import audit_sample
+
+def main():
+    dest=Path('results/v070b');expected=pd.read_csv(dest/'conditional_annual.csv');samples=[];reports=[]
+    for st in (0,1):
+        a,d,r,codes,down,p,lr,count=trajectory_is(0,st);out,s=simulate69(a,d,r,*matrices(codes),True,True,np.array([4,9]),0,0.,0,0.,True,True)
+        oo,gg=steady_rises(.55);state=np.tile([a[0]+1.08*oo,1.10*gg],(2,1));mx=np.zeros(6);soc=0.
+        ids=np.unique(np.r_[np.arange(WARM,len(a),197),np.argsort(out[WARM:,0])[-8:]+WARM,np.flatnonzero(down[WARM:,:2].all(1))+WARM])
+        sample_set=set(ids.tolist())
+        for h in range(len(a)):
+            top=topology(int(codes[h]));c=circuit(top);v=solve(s[h],top);o=[];hp=[];lim=c.limit.copy();lim[:4]=np.repeat(out[h,13:15],2)
+            for j,av in enumerate(top.transformers):state[j],x,y=thermal_step(state[j],max(v['current'][2*j:2*j+2]),a[h],av);o.append(x);hp.append(y)
+            assert v['ok'] and np.all(v['current']<=lim+1e-7) and np.all(v['vm'][c.ids]>=VMIN-1e-7) and np.all(v['vm'][c.ids]<=VMAX+1e-7)
+            assert max(o)<=OIL_MAX+1e-7 and max(hp)<=HOT_MAX+1e-7 and not out[h,9] and out[h,17]<=SMAX+1e-9
+            soc+=ETA*out[h,6]-out[h,7]/ETA
+            errs=[abs(max(o)-out[h,1]),abs(max(hp)-out[h,2]),abs(soc-out[h,8]),abs(s[h].real.sum()-(d[h].real.sum()-out[h,0]-out[h,5]+out[h,6]-out[h,7])),v['balance'],abs(max(v['current'][:4])-out[h,11])];mx=np.maximum(mx,errs)
+            assert not(out[h,6]>1e-8 and out[h,7]>1e-8)
+            if h in sample_set:samples.append(sample_row(0,f'conditional_{st}','storage_PQ',h-WARM,codes[h],a[h],out[h],s[h]))
+        assert max(mx)<1e-6
+        e=expected[(expected.rep==0)&(expected.stratum==st)].eens.iloc[0];assert abs(e-out[WARM:,0].sum())<1e-6
+        reports.append(dict(stratum=st,hours=len(a),scored_hours=len(a)-WARM,eens=out[WARM:,0].sum(),both_down=count,max_oil_error=mx[0],max_hot_error=mx[1],max_soc_error=mx[2],max_injection_error=mx[3],max_balance=mx[4],max_current_error=mx[5]));print(reports[-1],flush=True)
+    pd.DataFrame(samples).to_csv(dest/'sample.csv',index=False);df=audit_sample(dest/'sample.csv');df.to_csv(dest/'sample_audit.csv',index=False);assert not df.failed.any()
+    meta=dict(sample_cases=len(df),sample_failed=int(df.failed.sum()),sample_maxima={k:float(df[k].max()) for k in ['voltage_error','current_error','saved_vm_error','balance']},annual_replays=reports,external=False);(dest/'audit.json').write_text(json.dumps(meta,indent=2)+'\n');print(meta,flush=True)
+if __name__=='__main__':main()

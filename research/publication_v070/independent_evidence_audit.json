@@ -1,0 +1,99 @@
+{
+  "frozen": 608,
+  "evidence": 81,
+  "evidence_sha256": "92cc623a80d4138aa3baa9d7fc1e8027df4f2353d3b0b3ba627795315f652c0f",
+  "frozen_manifest_sha256": "8812f9495284f61f94d85d7e9d01355eefaeec841c4478534edc81dd19da1000",
+  "electrical": {
+    "a": {
+      "cases": 1159,
+      "passed": 1159,
+      "failed": 0,
+      "pandapower": "3.3.0",
+      "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+      "source_sha256": {
+        "stress_sample.csv": "8e39977e2a70a543641f4b901d7d7f853ba886649bece9331639fc691b575227",
+        "annual_sample.csv": "5b30c2b1eec2b0945ca206d2e4eb941f129ac2e65bc442bdfdc8f80e6664b4cd",
+        "episode_sample.csv": "ff43a1fb553ca27ff3a895782c4ab8eabca516508442aa275f8389f4f66bfcbd"
+      },
+      "csv_sha256": "a1d46d93df0396d6d6135c5b3728b8b8c62714d769540265cf2b1130af013b23",
+      "maximum_errors": {
+        "voltage_error_pu": 7.086938841825238e-11,
+        "current_error_pu": 1.4670592171639463e-10,
+        "slack_p_error_mw": 5.04817521118639e-10,
+        "slack_q_error_mvar": 3.120238289966437e-09
+      }
+    },
+    "b": {
+      "cases": 127,
+      "passed": 127,
+      "failed": 0,
+      "pandapower": "3.3.0",
+      "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+      "source_sha256": {
+        "sample.csv": "a06520012ef392ecf530e09f1a8283f93ce20f035622e19f1bade878fbb610c8"
+      },
+      "csv_sha256": "747e092b5164caa63f4fb6977af824d457ab53fdef020e5ed6ea06bd5772be87",
+      "maximum_errors": {
+        "voltage_error_pu": 2.277129916133776e-11,
+        "current_error_pu": 4.8335981051028654e-11,
+        "slack_p_error_mw": 8.212452939915238e-11,
+        "slack_q_error_mvar": 8.84844197912571e-10
+      }
+    },
+    "d": {
+      "cases": 305,
+      "passed": 305,
+      "failed": 0,
+      "pandapower": "3.3.0",
+      "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+      "source_sha256": {
+        "sample.csv": "9ea5836e43e36a0600f3aafbf8effeef31bf8a6ff5a9819fe8879b87cfe43e59"
+      },
+      "csv_sha256": "3ce3865604a6043204e9b7e94822837c5044d006062f29261de9ac1e5f0952fe",
+      "maximum_errors": {
+        "voltage_error_pu": 1.4529346133522618e-11,
+        "current_error_pu": 8.809374063556419e-11,
+        "slack_p_error_mw": 1.6559198456889135e-10,
+        "slack_q_error_mvar": 2.649597874437859e-09
+      }
+    }
+  },
+  "C": {
+    "initial": {
+      "within_3se": 9,
+      "unresolved_zero_variance": 2,
+      "investigate": 1
+    },
+    "final": {
+      "within_3se": 12
+    }
+  },
+  "rounding_ties": {
+    "initial_1.0": 350,
+    "initial_1.15": 350,
+    "initial_1.25": 350,
+    "final_1.0": 350,
+    "final_1.15": 350,
+    "final_1.25": 350
+  },
+  "source_metadata_only": true,
+  "D": {
+    "rows": 36,
+    "unique_configurations": 28,
+    "samples_per_configuration": 1024,
+    "eue_status": {
+      "within_3se": 28
+    },
+    "lole_status": {
+      "within_3se": 28
+    },
+    "interpretation": "risk-at-candidate screening; not independent PRAS root validation",
+    "max_abs_z": {
+      "eue_z": 1.1858320501717716,
+      "lole_z": 1.3525127496884175
+    },
+    "exact_rows_matched": 12,
+    "rounded_candidate_risks_recomputed": 36,
+    "rounded_crossings_recomputed": 6
+  }
+}

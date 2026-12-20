@@ -1,0 +1,8 @@
+completed (0, 'matched_constant') 2 policy-years 26.8
+completed (1, 'matched_constant') 4 policy-years 27.4
+completed (2, 'matched_constant') 6 policy-years 37.8
+completed (0, 'shared_weather') 12 policy-years 50.2
+completed (1, 'shared_weather') 18 policy-years 53.6
+completed (3, 'matched_constant') 20 policy-years 59.8
+completed (2, 'shared_weather') 26 policy-years 60.7
+completed (3, 'shared_weather') 32 policy-years 69.7

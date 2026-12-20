@@ -1,0 +1,18 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "direct_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "numba": "0.65.1",
+    "llvmlite": "0.47.0",
+    "pytest": "9.0.2",
+    "pluggy": "1.6.0",
+    "pandapower": null,
+    "packaging": "25.0"
+  },
+  "julia": "not installed in authoring runtime",
+  "role": "local regression and artifact generation; not external replay environment"
+}

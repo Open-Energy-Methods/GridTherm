@@ -1,0 +1,13 @@
+{
+  "sample_cases": 1159,
+  "failed": 0,
+  "max_voltage_error": 7.090677819089894e-11,
+  "max_current_error": 1.4677000587104416e-10,
+  "max_balance": 2.833614660469961e-09,
+  "v069_baseline_max_eens_error_mwh": 0.0,
+  "annual_policy_years": 8,
+  "annual_scored_hours": 70080,
+  "episode_policy_runs": 18,
+  "episode_scored_hours": 432,
+  "external": false
+}

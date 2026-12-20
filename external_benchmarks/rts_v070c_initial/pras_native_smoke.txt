@@ -1,0 +1,4 @@
+Julia 1.13.3; PRAS 0.9.0
+SystemModel(3 regions, 3 interfaces, 153 generators, 1 storages, 1 generator-storages,0 demand-responses, 8784 Hours)
+EUE = 0.00000 MWh/8784h
+LOLE = 0.00000 event-h/8784h

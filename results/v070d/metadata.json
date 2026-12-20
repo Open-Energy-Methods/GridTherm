@@ -1,0 +1,18 @@
+{
+  "policy_years": 76,
+  "scored_hours": 665760,
+  "warmup_hours": 54720,
+  "storage_policy_years": 32,
+  "new_elcc_policy_years": 44,
+  "dedicated_backup_risk_rows": 576,
+  "paired_years_per_mode": 4,
+  "violations": 0,
+  "peak_hot": 109.9999882046363,
+  "peak_oil": 92.84025813675298,
+  "default_shared_annual_max_eens_difference": 0.0,
+  "regression_tests_passed": 227,
+  "rts_source_commit": "3ece0d3725c844056132393ee252b3083dd4eab4",
+  "exact_rts_computation": "full pinned source profiles read via connector; independent Python replay pending",
+  "pras_capacity_execution": "pending",
+  "publication": "not performed"
+}

@@ -1,0 +1,15 @@
+# Data, source and rights register — v0.7.0 release candidate
+
+The release is a research prototype, not an operational or accredited engineering product. Third-party notices govern their respective materials; no new blanket license is granted by this consolidation. The project owner must choose a license for original contributions before formal open-source release. Public repository visibility does not itself grant a license.
+
+| Asset | Source and provenance | Rights / action |
+|---|---|---|
+| `data/raw/Barug2025_*` and `zenodo_README.txt` | SINTEF Energi AS, https://doi.org/10.5281/zenodo.17223516; source README and previously verified MD5s retained | CC BY 4.0 per source README; preserve attribution, original files and modification disclosures. |
+| `data/raw/energies-17-02898-s001.zip` | Madshaven et al., Energies 17(12), 2898, https://doi.org/10.3390/en17122898, published supplement | Previously bundled unchanged. Source article and supplement are publicly available; confirm explicit redistribution terms for supplemental data before final publication. No separate supplement license was found inside the ZIP. |
+| `benchmarks/external/dynaspring-v2.0.zip` | https://doi.org/10.5281/zenodo.17175027; upstream commit recorded in earlier reports | MIT notice inside original archive, extracted copy in notices. |
+| CIGRE MV representation | Native pandapower 3.3.0 `create_cigre_network_mv`, https://github.com/e2nIEE/pandapower/blob/v3.3.0/pandapower/networks/cigre_networks.py | Retain pandapower BSD-3-Clause notice; synthetic resource/availability modifications disclosed. Not a claim of independent CIGRE endorsement or an IEC compliance finding. |
+| RTS-GMLC | Pinned commit `3ece0d3725c844056132393ee252b3083dd4eab4`, ten source files verified by Git blob and SHA-256 | Data-use agreement in `notices/RTS-GMLC-data-use.md`; credit DOE/NREL/ALLIANCE. Raw downloaded profiles are not bundled; copy notice into external replay and source cache. The pinned README's notice ends mid-sentence; owner should verify complete terms before redistributing raw/derived input files. |
+| PRAS | Julia registry PRAS, PRASCore, PRASFiles and PRASCapacityCredits 0.9.0; https://github.com/NatLabRockies/PRAS | External installation, no vendored Julia package source. Preserve actual environment Project and Manifest; cite version and model documentation. |
+| New GridTherm research code, generated results and manuscript | Internal Git history and freeze manifests | AI-assisted; human review required. Do not assign institutional affiliation, authorship, blanket license or external endorsement without owner confirmation. |
+
+Do not include proprietary source PDFs, local absolute paths, credentials, personal identifiers in logs or unreviewed external exchange data in a public release. The evidence bundle is intended for local review first. Use the actual raw artifacts rather than regenerate them from pasted numerical summaries. The A–C execution record is user-reported; raw evidence remains external until audited.

@@ -1,0 +1,25 @@
+{
+  "default_hourly_exact": true,
+  "sample_cases": 305,
+  "sample_failed": 0,
+  "sample_maxima": {
+    "voltage_error": 1.4557783236904898e-11,
+    "current_error": 8.809555168687311e-11,
+    "saved_vm_error": 1.252131731632744e-11,
+    "balance": 2.494896200665381e-09
+  },
+  "full_double_power_replay": {
+    "hours": 9480,
+    "maximum_errors": [
+      1.4038121776138723e-09,
+      1.8912515997726587e-09,
+      0.0,
+      2.1316282072803006e-14,
+      3.1936165335953344e-09,
+      3.2860825172065233e-11
+    ],
+    "peak_hot": 109.99988293713925,
+    "peak_oil": 91.21419346569783
+  },
+  "external": false
+}

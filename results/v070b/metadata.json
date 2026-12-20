@@ -1,0 +1,10 @@
+{
+  "seed": 701032,
+  "threshold": 24,
+  "exact_event_probability": 0.053152466570165396,
+  "warm": 720,
+  "hours": 8760,
+  "conditional_runs": 16,
+  "new_ordinary_runs": 32,
+  "reference_commit": "26ee8aebbdf32ec9abd4e377048ee882a2ff183e"
+}

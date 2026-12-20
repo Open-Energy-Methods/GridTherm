@@ -1,34 +1,38 @@
-# GridTherm v0.6.9 — CIGRE annual dispatch refinement
+# GridTherm v0.7.0
 
-Independent Open Energy Methods research prototype using public transformer experiments and synthetic/benchmark networks. No affiliation with KTH, READY, SINTEF, CIGRE or pandapower. AI-assisted implementation and analysis; independently review before external submission. Not an operational asset rating or capacity accreditation tool.
+**Electrothermal Reliability and Capacity-Value Qualification**
 
-## Latest research
+Independent research software by **Abhijith Sivaprasadan, MIET**. AI-assisted implementation and documentation, with investigator review. GridTherm connects retrospective transformer condition estimation, constrained distribution-network operation and probabilistic resource adequacy through a modular verification workflow. It is not an operational rating, protection, accreditation or certified asset-management tool.
 
-Ranked AC-feasible annual load allocation, battery inverter reactive-power trials, 72 load-only adaptive-OPF comparisons, 168 unique policy-years (1,471,680 scored hours), four weather availability models, 16 matched annual replicates per weather mode, exact two-transformer Markov count benchmark, stationary importance sampling, updated locational capacity pilot and signed-seed recovery diagnostic. See [methodology and results](research/cigre_reliability_refinement_report.md). Prior releases preserved, including [annual reliability pilot](research/cigre_reliability_pilot_report.md), [signed P-Q DER coordination](research/cigre_der_report.md), [adaptive AC-OPF](research/cigre_adaptive_opf_report.md), [capacity value](research/capacity_value_report.md), [chronological reliability](research/chronological_reliability_report.md).
+[Scientific manuscript (PDF)](research/manuscript/manuscript_final.pdf) · [Manuscript source](research/manuscript/manuscript_final.md) · [Qualification record](PUBLICATION.md) · [Claim register](research/publication_v070/claim_register_final.csv) · [Verification matrix](research/publication_v070/verification_matrix_final.md) · [Reproduction guide](research/reproduction_v070e.md)
 
-The annual model is a heuristic, not MPC or optimality proof. Four-year capacity crossings remain preliminary, firm comparator nonmonotone. The separate seed-recovery candidate is not integrated into annual results. Stationary importance sampling is not an annual EENS estimator. All outage and equipment parameters remain synthetic. v0.6.6 native pandapower evidence is published separately at [evidence commit ed95c1a](https://github.com/Open-Energy-Methods/GridTherm/commit/ed95c1a711a632387f6f253d563412841efe76db). Retain that remote evidence when importing this snapshot. v0.6.7 and v0.6.8 external passes reported by user; raw evidence pending. v0.6.9 sampled pandapower replay pending.
+## Research scope and results
 
-## Reproduction
+| Research layer | Demonstrated scope |
+|---|---|
+| Transformer monitoring | Retrospective thermal and clamping-force estimation, uncertainty and controlled sensing on available data; no unseen physical validation. |
+| Electrothermal CIGRE MV | Balanced AC feasibility, thermal states, renewable generation, storage and weather-linked outage models; ranked reference dispatch retained. |
+| RTS-GMLC / PRAS | Separate reduced three-area adequacy model, exact capacity convolution, chronological Monte Carlo and exact capacity-credit examples. |
 
-Dedicated virtual environment, pinned test dependencies. Use a separate extracted copy for runs. Set BLAS thread count to 1 in shell or PowerShell. From the repository root:
+The v0.7.0 qualification includes 235 Windows regression tests, 1,591 newly audited pandapower comparisons (A/B/D), 12/12 expanded C PRAS statistical comparisons, 12 analytical D result rows reproduced and 56/56 D PRAS candidate-risk metric checks (28 unique configurations). Including previous releases, 8,556 external electrical comparisons were reported, of which 7,746 have raw evidence in the cumulative publication inventory. These checks are numerical/statistical, not proof of physical accuracy or equivalence.
+
+Negative findings are retained: seed recovery can increase annual EENS, conditional sampling does not necessarily reduce overall EENS variance, greedy storage control can worsen reliability with larger ratings, and original grid-injection EFC remains unresolved. Four-year CIGRE capacity estimates are exploratory. Native PRAS capacity-credit root validation and independent physical validation are not established.
+
+## Quick start
+
+Python 3.10 reference environment:
 
 ```sh
-python -m pip install -e '.[test]'
-python -m pip check
+python -m pip install -e '.[test]' -c research/constraints-py310.txt
+python tools/release_integrity.py
 python -m pytest -q
-python -m gridtherm.cigre_reliability_refine --years 4 --workers 4
-python -m gridtherm.cigre_reliability_ensemble --years 16 --workers 4
-python -m gridtherm.cigre_reliability_capacity_refine --workers 4
-python -m gridtherm.cigre_reliability_markov_exact
-python -m gridtherm.cigre_signed_seed_probe
-python -m gridtherm.cigre_reliability_refine_audit
+python tools/audit_public_evidence.py
 ```
 
-Optional external sample replay (not full annual reliability verification):
+The public evidence audit rechecks saved outputs, not new solver execution. External numerical replay uses pandapower 3.3.0 and Julia/PRAS 0.9.0; see the [original Phase E reproduction guide](research/reproduction_v070e.md) and [final publication record](PUBLICATION.md). Recreate RTS integer inputs directly from pinned source files; do not re-round the decimal display export. Private evidence and raw RTS profiles are not bundled.
 
-```sh
-python -m pip install -e '.[test,benchmark]'
-python -m gridtherm.cigre_reliability_refine_external
-```
+## Licence and citation
 
-Previous README/pyproject frozen in research/frozen_v068; full previous release manifest retained.
+Original software and original associated software documentation: [MIT](LICENSE), copyright 2026 Abhijith Sivaprasadan. Third-party material and the manuscript are outside that grant; see [third-party notices](THIRD_PARTY_NOTICES.md). Cite the software using [CITATION.cff](CITATION.cff) and credit the underlying datasets and methods. No institutional endorsement is asserted.
+
+The archived Phase E candidate documents, original verification scripts and previous manifests remain available under `research/frozen_v070e/` and `research/publication_v070/`. No prior evidence bytes have been normalised or discarded. Hosted CI and a GitHub release tag require actual publication; local tests alone do not establish hosted CI success.

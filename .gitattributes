@@ -1,0 +1,2 @@
+# Frozen research artifacts must survive checkout without CRLF conversion.
+* -text

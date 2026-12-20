@@ -1,0 +1,40 @@
+ELCC 1 20 16.9
+ELCC 2 20 17.3
+ELCC 3 20 17.4
+ELCC 4 20 17.7
+ELCC 5 20 23.5
+ELCC 6 20 24.9
+ELCC 7 20 25.1
+ELCC 8 20 25.8
+ELCC 9 20 31.4
+ELCC 10 20 32.3
+ELCC 11 20 32.7
+ELCC 12 20 32.7
+ELCC 13 20 38.4
+ELCC 14 20 39.7
+ELCC 15 20 40.0
+ELCC 16 20 40.2
+ELCC 17 20 46.3
+ELCC 18 20 48.0
+ELCC 19 20 48.0
+ELCC 20 20 48.2
+            mode  bus                     kind metric  value_mw       status  bracket_low  bracket_high      target     minimum      maximum  valid_fraction  conditional_low  conditional_high  years  nonmonotone_boot_fraction
+matched_constant    1 dedicated_energized_only   eens  5.666712 interpolated          4.0           6.0 2531.049844 2299.470990  3093.470990          0.8120         3.453995          7.934913      4                      0.000
+matched_constant    1 dedicated_island_capable   eens  5.513933 interpolated          4.0           6.0 2531.049844 2277.470990  3093.470990          0.8790         3.480212          7.769291      4                      0.000
+matched_constant   10 dedicated_energized_only   eens       NaN  unbracketed          NaN           NaN 2531.049844 3092.997217  3093.470990          0.0000              NaN               NaN      4                      0.000
+matched_constant   10 dedicated_island_capable   eens       NaN  unbracketed          NaN           NaN 2531.049844 3090.786081  3093.470990          0.0000              NaN               NaN      4                      0.000
+matched_constant   12 dedicated_energized_only   eens  7.784376 interpolated          6.0           8.0 2531.049844 2515.470990  3093.470990          0.6760         5.969581          7.963918      4                      0.000
+matched_constant   12 dedicated_island_capable   eens  7.757533 interpolated          6.0           8.0 2531.049844 2513.470990  3093.470990          0.6760         5.957241          7.935876      4                      0.000
+  shared_weather    1 dedicated_energized_only   eens  6.445094 interpolated          6.0           8.0 2320.964483 2187.242598  2875.242598          0.6925         3.562225          7.212263      4                      0.000
+  shared_weather    1 dedicated_island_capable   eens  5.803959 interpolated          4.0           6.0 2320.964483 2111.242598  2875.242598          0.7630         3.451118          7.712911      4                      0.000
+  shared_weather   10 dedicated_energized_only   eens       NaN  unbracketed          NaN           NaN 2320.964483 2875.017834  2875.242598          0.0000              NaN               NaN      4                      0.000
+  shared_weather   10 dedicated_island_capable   eens       NaN  unbracketed          NaN           NaN 2320.964483 2870.837136  2875.242598          0.0000              NaN               NaN      4                      0.000
+  shared_weather   12 dedicated_energized_only   eens       NaN  unbracketed          NaN           NaN 2320.964483 2471.242598  2875.242598          0.0660         6.714093          7.363615      4                      0.000
+  shared_weather   12 dedicated_island_capable   eens       NaN  unbracketed          NaN           NaN 2320.964483 2427.242598  2875.242598          0.1275         6.632214          7.876275      4                      0.000
+  shared_weather    1                     ELCC   eens  2.814242 interpolated          2.0           4.0 2875.242598 2320.964483  3312.338391          1.0000         2.397603          3.374018      4                      0.000
+  shared_weather    1        firm_local_offset   eens       NaN  nonmonotone          NaN           NaN 2320.964483 2779.633750  2888.126415          0.0000              NaN               NaN      4                      0.945
+  shared_weather    1 fixed_cap_menu_in_sample   eens       NaN  unbracketed          NaN           NaN 2320.964483 2779.633750  2875.242598          0.0000              NaN               NaN      4                      0.322
+  shared_weather   10                     ELCC   eens  0.953508 interpolated          0.5           1.0 2875.242598 2320.964483 29212.775083          1.0000         0.900058          1.002887      4                      0.000
+  shared_weather   10        firm_local_offset   eens       NaN  nonmonotone          NaN           NaN 2320.964483 2711.062906  2875.242598          0.0000              NaN               NaN      4                      1.000
+  shared_weather   10 fixed_cap_menu_in_sample   eens       NaN  unbracketed          NaN           NaN 2320.964483 2711.062906  2875.242598          0.0000              NaN               NaN      4                      0.000
+  shared_weather   12                     ELCC   eens       NaN  unbracketed          NaN           NaN 2875.242598 2320.964483  2670.766734          0.0000              NaN               NaN      4                      0.000
