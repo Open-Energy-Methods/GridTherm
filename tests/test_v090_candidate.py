@@ -22,3 +22,8 @@ def test_inconsistent_ledger_rejected(tmp_path):
     a.loc[1,'ENS_MWh']+=1
     a.to_csv(p/'annual_energy_ledger.csv',index=False)
     with pytest.raises(AssertionError): audit(tmp_path)
+
+
+def test_publication_manifest_with_windows_separator():
+    # The public evidence CLI passes str(relative_path), Windows uses backslashes.
+    assert verify(ROOT,PUBLICATION_MANIFEST.replace("/",chr(92)))==668

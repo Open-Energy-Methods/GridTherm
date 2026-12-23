@@ -20,6 +20,8 @@ def sha(path):
 
 def verify(root, manifest=MANIFEST, relocations=None):
     root=Path(root).resolve(); seen=set()
+    # Manifest keys are repository-relative POSIX paths, including on Windows.
+    manifest=str(manifest).replace(chr(92), "/")
     if relocations is None and manifest==MANIFEST and (root/'research/frozen_v070e/README.md').is_file():
         relocations=FINAL_E_RELOCATIONS
     if relocations is None and manifest==PUBLICATION_MANIFEST and (root/RC_MANIFEST).is_file():
