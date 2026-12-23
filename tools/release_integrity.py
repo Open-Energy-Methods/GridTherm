@@ -9,6 +9,8 @@ FINAL_E_RELOCATIONS={'README.md': 'research/frozen_v070e/README.md', 'pyproject.
 CANDIDATE_RELOCATIONS={'README.md': 'research/frozen_v070e/README.md', 'pyproject.toml': 'research/frozen_v070e/pyproject.toml', 'tools/release_integrity.py': 'research/frozen_v070e/tools/release_integrity.py', '.github/workflows/research-ci.yml': 'research/frozen_v070e/research-ci.yml', 'PUBLICATION.md': 'research/publication_v070/PUBLICATION_candidate.md'}
 PUBLICATION_MANIFEST='research/publication_v070/publication_manifest.sha256'
 CANDIDATE_MANIFEST='research/publication_v070/candidate_manifest.sha256'
+RC_MANIFEST='research/qualification_v090/manifest.sha256'
+PUBLICATION_RELOCATIONS={p: 'research/frozen_v070_final/'+p for p in ['README.md', 'pyproject.toml', 'CITATION.cff', 'tools/release_integrity.py']}
 
 def sha(path):
     with Path(path).open('rb') as f:
@@ -20,6 +22,8 @@ def verify(root, manifest=MANIFEST, relocations=None):
     root=Path(root).resolve(); seen=set()
     if relocations is None and manifest==MANIFEST and (root/'research/frozen_v070e/README.md').is_file():
         relocations=FINAL_E_RELOCATIONS
+    if relocations is None and manifest==PUBLICATION_MANIFEST and (root/RC_MANIFEST).is_file():
+        relocations=PUBLICATION_RELOCATIONS
     relocations=relocations or {}
     for row in (root/manifest).read_text(encoding='utf-8').splitlines():
         digest,name=row.split('  ',1)
@@ -37,4 +41,6 @@ def main():
         c=verify(a.root,CANDIDATE_MANIFEST,CANDIDATE_RELOCATIONS)
         f=verify(a.root,PUBLICATION_MANIFEST)
         print(f'PASS: {c} historical publication-candidate and {f} final publication manifest entries.')
+    if (a.root/RC_MANIFEST).is_file():
+        print(f'PASS: {verify(a.root,RC_MANIFEST)} release-candidate file hashes.')
 if __name__=='__main__': main()

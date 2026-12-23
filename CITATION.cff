@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Sivaprasadan
     given-names: Abhijith
-version: 0.7.0
+version: 0.9.0-rc.1
 license: MIT
 repository-code: "https://github.com/Open-Energy-Methods/GridTherm"
 abstract: "Independent research software for transformer condition modelling, electrothermal distribution-grid dispatch, probabilistic adequacy and capacity-value qualification. Numerical and statistical verification is not independent physical validation or accreditation."

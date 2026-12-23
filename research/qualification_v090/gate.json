@@ -1,0 +1,10 @@
+{
+  "chronological_hours": 9480,
+  "scored_hours_per_new_seed": 8760,
+  "total_scored_scenario_hours": 35040,
+  "panel_coverage": 1.0,
+  "completed_paths": 4,
+  "annual_panel": "COMPLETE_SYNTHETIC_4_SEED",
+  "candidate_promotion": "NOT_AUTHORIZED",
+  "release": "NOT_READY"
+}
