@@ -39,6 +39,6 @@ def test_missing_release_manifest_fails(tmp_path,monkeypatch):
 
 def test_version_agreement():
     from importlib.metadata import version
-    assert version("gridtherm")=="0.9.1"
-    assert "version: 0.9.1" in (ROOT/"CITATION.cff").read_text(encoding="utf-8").splitlines()
-    assert (ROOT/"README.md").read_text(encoding="utf-8").splitlines()[0]=="# GridTherm v0.9.1"
+    assert version("gridtherm")=="0.9.2"
+    assert "version: 0.9.2" in (ROOT/"CITATION.cff").read_text(encoding="utf-8").splitlines()
+    assert (ROOT/"README.md").read_text(encoding="utf-8").splitlines()[0]=="# GridTherm v0.9.2"

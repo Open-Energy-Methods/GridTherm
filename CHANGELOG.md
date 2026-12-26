@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.9.1 — unreleased
+## 0.9.2 — unreleased
+
+- Archive 48 paired annual paths as summaries with weather-block uncertainty estimates and hourly reconciliation tooling.
+- Document the threshold-dependent reliability trade-off and a proposed confirmation design.
+- Include the reproducibility changes below.
+
+## 0.9.1 — development milestone
 - Verify completed GT-228 results and restart checkpoints against the job, generated inputs, software environment and source. Old unverified caches require regeneration.
 - Keep the annual panel checks active under Python optimization. Reconcile monthly totals and paired shortage thresholds and move the historical outcome direction to a regression test.
 - Preserve the original v0.9.0 manifest and superseded files. Add distribution smoke tests and a measurement screening protocol.

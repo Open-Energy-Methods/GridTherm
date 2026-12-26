@@ -15,7 +15,7 @@ import gridtherm
 from gridtherm.cigre_gt227 import inputs
 from gridtherm.cigre_gt228 import replay_mpc
 from gridtherm.thermal_gt226 import experiment_inputs
-if version('gridtherm') != '0.9.1' or Path(sys.prefix) not in Path(gridtherm.__file__).resolve().parents:
+if version('gridtherm') != '0.9.2' or Path(sys.prefix) not in Path(gridtherm.__file__).resolve().parents:
     raise RuntimeError('unexpected distribution or import location')
 d,g,t,a = inputs('hot','none',hours=8)[:4]
 rows = replay_mpc(d,g,t,a,experiment_inputs(45800,'stress',8,0),'adaptive',warm=0)

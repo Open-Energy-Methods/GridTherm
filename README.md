@@ -1,10 +1,14 @@
-# GridTherm v0.9.1
+# GridTherm v0.9.2
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
 Independent research software by **Abhijith Sivaprasadan, MIET**. AI-assisted implementation and documentation, with investigator review. GridTherm connects retrospective transformer condition estimation, constrained distribution-network operation and probabilistic resource adequacy through a modular verification workflow. It is not an operational rating, protection, accreditation or certified asset-management tool.
 
 [Scientific manuscript (PDF)](research/manuscript/manuscript_final.pdf) · [Manuscript source](research/manuscript/manuscript_final.md) · [Qualification record](PUBLICATION.md) · [Claim register](research/publication_v070/claim_register_final.csv) · [Verification matrix](research/publication_v070/verification_matrix_final.md) · [Reproduction guide](research/reproduction_v070e.md)
+
+## v0.9.2 — paired synthetic study
+
+Across eight synthetic years, refined and adaptive MPC reduced annual unserved energy by 53.15 and 44.45 MWh on average versus ranked dispatch. Both increased the number of hours with shortages above 0.000001 MWh. Both reduced mean counts above 1 MWh. Read the [scientific addendum and proposed confirmation design](research/confirmation_v092.md) and [reproduction instructions](development/gt234/README.md). These eight years are a sizing study.
 
 ## v0.9.0 — four-year synthetic controller panel
 
