@@ -13,7 +13,7 @@ def test_annual_panel_aggregates():
 
 def test_candidate_and_historical_integrity():
     assert verify(ROOT,PUBLICATION_MANIFEST)==668
-    assert verify(ROOT,RC_MANIFEST)>681
+    assert verify(ROOT,RC_MANIFEST)==833
 
 def test_inconsistent_ledger_rejected(tmp_path):
     p=tmp_path/'research/qualification_v090'
@@ -27,3 +27,18 @@ def test_inconsistent_ledger_rejected(tmp_path):
 def test_publication_manifest_with_windows_separator():
     # The public evidence CLI passes str(relative_path), Windows uses backslashes.
     assert verify(ROOT,PUBLICATION_MANIFEST.replace("/",chr(92)))==668
+
+
+def test_missing_release_manifest_fails(tmp_path,monkeypatch):
+    import release_integrity as ri
+    monkeypatch.setattr(ri,"RC_MANIFEST",str(tmp_path/"absent.sha256"))
+    monkeypatch.setattr(sys,"argv",["release_integrity.py"])
+    with pytest.raises(FileNotFoundError):
+        ri.main()
+
+
+def test_version_agreement():
+    from importlib.metadata import version
+    assert version("gridtherm")=="0.9.0"
+    assert "version: 0.9.0" in (ROOT/"CITATION.cff").read_text(encoding="utf-8").splitlines()
+    assert (ROOT/"README.md").read_text(encoding="utf-8").splitlines()[0]=="# GridTherm v0.9.0"

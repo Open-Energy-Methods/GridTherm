@@ -24,7 +24,7 @@ def verify(root, manifest=MANIFEST, relocations=None):
     manifest=str(manifest).replace(chr(92), "/")
     if relocations is None and manifest==MANIFEST and (root/'research/frozen_v070e/README.md').is_file():
         relocations=FINAL_E_RELOCATIONS
-    if relocations is None and manifest==PUBLICATION_MANIFEST and (root/RC_MANIFEST).is_file():
+    if relocations is None and manifest==PUBLICATION_MANIFEST:
         relocations=PUBLICATION_RELOCATIONS
     relocations=relocations or {}
     for row in (root/manifest).read_text(encoding='utf-8').splitlines():
@@ -39,10 +39,11 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,default=ROOT);a=ap.parse_args()
     n=verify(a.root);d=verify(a.root,'research/freeze_manifest_v070d.sha256',{'README.md':'research/frozen_v070d/README.md','pyproject.toml':'research/frozen_v070d/pyproject.toml'})
     print(f'PASS: {n} historical Phase E and {d} Phase D frozen file hashes.')
-    if (a.root/CANDIDATE_MANIFEST).is_file():
-        c=verify(a.root,CANDIDATE_MANIFEST,CANDIDATE_RELOCATIONS)
-        f=verify(a.root,PUBLICATION_MANIFEST)
-        print(f'PASS: {c} historical publication-candidate and {f} final publication manifest entries.')
-    if (a.root/RC_MANIFEST).is_file():
-        print(f'PASS: {verify(a.root,RC_MANIFEST)} release-candidate file hashes.')
+    c=verify(a.root,CANDIDATE_MANIFEST,CANDIDATE_RELOCATIONS)
+    f=verify(a.root,PUBLICATION_MANIFEST)
+    print(f'PASS: {c} historical publication-candidate and {f} final publication manifest entries.')
+    count=verify(a.root,RC_MANIFEST)
+    if (n,d,c,f,count)!=(608,573,653,668,833):
+        raise ValueError('Unexpected release manifest coverage')
+    print(f'PASS: {count} v0.9.0 file hashes.')
 if __name__=='__main__': main()

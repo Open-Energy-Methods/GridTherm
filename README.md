@@ -1,4 +1,4 @@
-# GridTherm v0.9.0-rc.1
+# GridTherm v0.9.0
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
@@ -6,7 +6,7 @@ Independent research software by **Abhijith Sivaprasadan, MIET**. AI-assisted im
 
 [Scientific manuscript (PDF)](research/manuscript/manuscript_final.pdf) · [Manuscript source](research/manuscript/manuscript_final.md) · [Qualification record](PUBLICATION.md) · [Claim register](research/publication_v070/claim_register_final.csv) · [Verification matrix](research/publication_v070/verification_matrix_final.md) · [Reproduction guide](research/reproduction_v070e.md)
 
-## v0.9.0 release candidate — four-year synthetic controller panel
+## v0.9.0 — four-year synthetic controller panel
 
 Four matched synthetic CIGRE MV years (seeds 45900–45903, each 720 warm-up and 8,760 scored hours) compare ranked reference dispatch, refined MPC and adaptive MPC. All 12 policy/seed paths were independently audited within the project. The aggregate results are descriptive, not field validation or evidence of population-level confidence.
 
@@ -16,7 +16,7 @@ Four matched synthetic CIGRE MV years (seeds 45900–45903, each 720 warm-up and
 | Refined | 9,392.67 | 857 | 106.25 |
 | Adaptive | 9,444.05 | 817 | 107.47 |
 
-No simulated thermal or margin violations; refined and adaptive reduce ENS in each seed while increasing shortage hours. No controller is promoted or recommended for operation. See [qualification record](research/qualification_v090/README.md), [reproduction guide](research/qualification_v090/REPRODUCTION.md) and [changelog](CHANGELOG.md). The v0.7.0 manuscript and its numerical evidence remain historical, not updated scientific claims for this candidate.
+No simulated thermal or margin violations; refined and adaptive reduce ENS in each seed while increasing shortage hours. No controller is promoted or recommended for operation. See [qualification record](research/qualification_v090/README.md), [reproduction guide](research/qualification_v090/REPRODUCTION.md) and [changelog](CHANGELOG.md). The linked manuscript describes the v0.7.0 baseline. The qualification record above covers the new results.
 
 ## Research scope and results
 
@@ -39,6 +39,7 @@ python -m pip install -e '.[test]' -c research/constraints-py310.txt
 python tools/release_integrity.py
 python -m pytest -q
 python tools/audit_public_evidence.py
+python tools/audit_annual_panel.py
 ```
 
 The public evidence audit rechecks saved outputs, not new solver execution. External numerical replay uses pandapower 3.3.0 and Julia/PRAS 0.9.0; see the [original Phase E reproduction guide](research/reproduction_v070e.md) and [final publication record](PUBLICATION.md). Recreate RTS integer inputs directly from pinned source files; do not re-round the decimal display export. Private evidence and raw RTS profiles are not bundled.
@@ -47,4 +48,4 @@ The public evidence audit rechecks saved outputs, not new solver execution. Exte
 
 Original software and original associated software documentation: [MIT](LICENSE), copyright 2026 Abhijith Sivaprasadan. Third-party material and the manuscript are outside that grant; see [third-party notices](THIRD_PARTY_NOTICES.md). Cite the software using [CITATION.cff](CITATION.cff) and credit the underlying datasets and methods. No institutional endorsement is asserted.
 
-The archived Phase E candidate documents, original verification scripts and previous manifests remain available under `research/frozen_v070e/` and `research/publication_v070/`. No prior evidence bytes have been normalised or discarded. Hosted checks for this candidate must be verified separately; a release candidate is not a stable release.
+The archived Phase E candidate documents, original verification scripts and previous manifests remain available under `research/frozen_v070e/` and `research/publication_v070/`. No prior evidence bytes have been normalised or discarded. The [v0.7.0 baseline commit](https://github.com/Open-Energy-Methods/GridTherm/commit/01dc01e61a9655b04854dca9d5a7799e05139e80) identifies the original snapshot.
