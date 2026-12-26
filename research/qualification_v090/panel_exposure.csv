@@ -1,0 +1,7 @@
+stratum,full_year_hours,observed_hours,remaining_hours,coverage_fraction,scope
+all_hours,26280,26280,0,1.0,three_additional_seeds
+ambient_top_decile,2628,2628,0,1.0,three_additional_seeds
+demand_top_decile,2628,2628,0,1.0,three_additional_seeds
+line_only_outage,506,506,0,1.0,three_additional_seeds
+normal,25278,25278,0,1.0,three_additional_seeds
+transformer_outage,496,496,0,1.0,three_additional_seeds

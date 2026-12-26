@@ -1,0 +1,19 @@
+{
+  "scored_scenario_hours": 35040,
+  "panel_coverage": 1.0,
+  "completed_years": 4,
+  "partial_years": 0,
+  "matched_policy_seed_rows": 12,
+  "thermal_violations": 0,
+  "margin_violations": 0,
+  "historical_ENS_comparison_groups": 75,
+  "historical_max_hourly_ENS_difference_MWh": 0.0,
+  "restart_trajectories": 8,
+  "restart_hours_per_trajectory": 12,
+  "restart_max_numeric_difference": 0.0,
+  "hottest_decile_observed_hours": 2628,
+  "hottest_decile_full_year_hours": 2628,
+  "incremental_peak_actual_hot_C": 75.53087960337541,
+  "incremental_peak_actual_oil_C": 57.13142721793807,
+  "limitation": "Four complete synthetic years, descriptive matched panel; no population inference, promotion or field qualification."
+}

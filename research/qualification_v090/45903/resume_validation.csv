@@ -1,0 +1,3 @@
+seed,mode,checkpoint_length,compared_hours,max_numeric_difference
+45903,adaptive,9480,12,0.0
+45903,refined,9480,12,0.0
