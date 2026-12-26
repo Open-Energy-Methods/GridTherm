@@ -12,7 +12,7 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def compare(rows):
+def compare(rows, seed=45905):
     schedules = ("sampled", "stress")
     policies = ("ranked", "refined", "adaptive")
     index = {(r["latency"], r["mode"]): r for r in rows}
@@ -26,7 +26,7 @@ def compare(rows):
             r = index[schedule, policy]
             check(all(r[k] == ref[k] for k in ("schedule_sha", "missing", "delayed")), "unpaired schedule")
             check((r["kind"], r["event"], r["seed"], r["hours"]) ==
-                  ("annual", "full", "45905", "8760"), "unexpected case")
+                  ("annual", "full", str(seed), "8760"), "unexpected case")
             counts = [int(r[k]) for k in ("lole", "above_001", "above_01", "above_1")]
             check(8760 >= counts[0] >= counts[1] >= counts[2] >= counts[3] >= 0, "threshold order")
             check(0 <= int(r["longest"]) <= counts[0] and
