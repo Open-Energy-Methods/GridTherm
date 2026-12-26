@@ -10,6 +10,8 @@ from qualify_v070e import check_electrical,check_capacity
 from qualify_rts_v070c import comparison
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run the historical public evidence audit without Python optimization")
     n=verify(ROOT); assert n==608
     p=ROOT/'research/publication_v070'; out=ROOT/'external_benchmarks'
     manifest=p/'publication_manifest.sha256'

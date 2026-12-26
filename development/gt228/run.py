@@ -3,9 +3,9 @@
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import argparse
-import hashlib
-import gzip
-import json
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cache_integrity as cache
 import numpy as np
 import pandas as pd
 from gridtherm.cigre_gt227 import inputs
@@ -43,16 +43,20 @@ def case_inputs(kind, event, seed):
     return d, g, [topology(int(c)) for c in codes], a, codes, warm
 
 
-def study(job):
+def study(job, *, read_only=False):
+    if not __debug__:
+        raise RuntimeError("Run simulation checks without Python optimization")
     kind, event, seed, mode = job
     path = Path("cache228") / f"{kind}_{event}_{seed}_{mode}.csv.gz"
-    if path.exists():
-        return str(path)
     d, g, t, a, c, warm = case_inputs(kind, event, seed)
     regime = "stress" if seed % 2 == 0 else "sampled"
     sensor = experiment_inputs(seed, regime, len(a), warm)
     if kind != "annual":
         sensor[-1][warm + 5 : warm + 17, :] = -1
+    key = cache.identity(job, (d,g,t,a,c,warm), sensor, __file__)
+    if read_only or path.exists() or cache.marker(path).exists():
+        frame = cache.read(path, key, job, len(a), warm)
+        return frame if read_only else str(path)
     if mode == "ranked":
         f, s, k, z, truth = dispatch(
             gains_for(seed, -2),
@@ -111,35 +115,17 @@ def study(job):
         callback = None
         if kind == "annual":
             cp = path.with_suffix(".checkpoint.json.gz")
-            key = hashlib.sha256()
-            for source in sorted(Path("src/gridtherm").glob("*.py")):
-                key.update(source.read_bytes())
-            key.update(Path(__file__).read_bytes())
-            key.update(str(job).encode())
-            for arr in (d,g,a,c,*sensor):
-                key.update(np.ascontiguousarray(arr).tobytes())
-            fingerprint=key.hexdigest()
             if cp.exists():
-                with gzip.open(cp,"rt") as fp:
-                    saved=json.load(fp)
-                if saved["fingerprint"] != fingerprint:
-                    raise RuntimeError("annual checkpoint fingerprint mismatch")
-                prefix=saved["rows"]
+                prefix = cache.resume(cp, key, job, len(a), warm)
             def callback(rows):
-                temp=cp.with_suffix(".tmp")
-                with gzip.open(temp,"wt") as fp:
-                    json.dump(dict(fingerprint=fingerprint,rows=rows),fp,
-                              default=lambda x:x.item(),allow_nan=False)
-                temp.replace(cp)
+                cache.checkpoint(cp, key, rows)
         df = pd.DataFrame(replay_mpc(d, g, t, a, sensor, mode, warm=warm,
                                      prefix=prefix, checkpoint=callback))
     df["kind"] = kind
-    df["event"] = event
+    df["event"] = str(event)
     df["seed"] = seed
     df["regime"] = regime
-    tmp = path.with_suffix(".tmp")
-    df.to_csv(tmp, index=False, compression="gzip")
-    tmp.replace(path)
+    cache.publish(path, key, df, job, len(a), warm)
     return str(path)
 
 
@@ -156,13 +142,15 @@ if __name__ == "__main__":
     if a.annual is not None:
         modes = ["adaptive","refined","ranked"]
     jobs = [(k,e,s,m) for k,e,s in cases for m in modes]
+    if not jobs or len(set(jobs)) != len(jobs):
+        p.error("provide at least one seed and avoid duplicate jobs")
     Path("cache228").mkdir(exist_ok=True)
     with ProcessPoolExecutor(a.workers) as pool:
         for i, path in enumerate(pool.map(study, jobs)):
             print(i + 1, len(jobs), path, flush=True)
     data = pd.concat(
         [
-            pd.read_csv(Path("cache228") / f"{k}_{e}_{s}_{m}.csv.gz")
+            study((k,e,s,m), read_only=True)
             for k, e, s, m in jobs
         ],
         ignore_index=True,

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "gridtherm"
+version = "0.9.0"
+description = "Electrothermal reliability and capacity-value research software"
+readme = "README.md"
+authors = [{name = "Abhijith Sivaprasadan"}]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.0", "scipy>=1.11", "matplotlib>=3.7", "numba>=0.60"]
+[project.urls]
+Repository = "https://github.com/Open-Energy-Methods/GridTherm"
+[project.optional-dependencies]
+test = ["pytest==8.3.5", "pluggy==1.5.0"]
+benchmark = ["pandapower==3.3.0"]
+external = ["networkx", "tabulate", "thefuzz", "timple", "pyyaml"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
