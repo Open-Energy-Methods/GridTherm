@@ -12,7 +12,7 @@ CANDIDATE_MANIFEST='research/publication_v070/candidate_manifest.sha256'
 RC_MANIFEST='research/qualification_v090/manifest.sha256'
 PUBLICATION_RELOCATIONS={p: 'research/frozen_v070_final/'+p for p in ['README.md', 'pyproject.toml', 'CITATION.cff', 'tools/release_integrity.py']}
 
-PATCH_MANIFEST = "research/manifest_v092.sha256"
+PATCH_MANIFEST = "research/manifest_v093_dev.sha256"
 V090_RELOCATIONS = {name: "research/frozen_v090/"+name+".snapshot" for name in ['README.md', 'CITATION.cff', 'pyproject.toml', 'CHANGELOG.md', 'tools/release_integrity.py', 'tests/test_v090_candidate.py', 'tools/audit_annual_panel.py', 'development/gt228/run.py', 'development/gt229/audit.py', 'tools/audit_public_evidence.py']}
 for historical in (CANDIDATE_RELOCATIONS, PUBLICATION_RELOCATIONS):
     historical["tools/audit_public_evidence.py"] = V090_RELOCATIONS["tools/audit_public_evidence.py"]
@@ -55,5 +55,5 @@ def main():
         raise ValueError('Unexpected release manifest coverage')
     print(f'PASS: {count} v0.9.0 file hashes.')
     current = verify(a.root, PATCH_MANIFEST)
-    print(f"PASS: {current} v0.9.2 file hashes.")
+    print(f"PASS: {current} v0.9.3 development file hashes.")
 if __name__=='__main__': main()
