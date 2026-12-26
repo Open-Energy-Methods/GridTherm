@@ -14,6 +14,7 @@ import pandas as pd
 OUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(OUT.parent / "gt228"))
 from run import case_inputs
+import cache_integrity as cache
 from report import verify, independent_bus_check
 from gridtherm.cigre_mv import circuit
 from gridtherm.thermal_gt226 import experiment_inputs
@@ -107,6 +108,16 @@ def read_mode(mode, seed, inputs, sensor, source):
         fpath=OUT/(stem+".csv.gz")
     else:
         fpath=Path("cache228")/(stem+".csv.gz")
+    if source=="cache":
+        key=cache.identity(job,inputs,sensor,OUT.parent/"gt228"/"run.py")
+        if fpath.exists() or cache.marker(fpath).exists():
+            return cache.read(fpath,key,job,len(a),warm)
+        if mode=="ranked":
+            raise FileNotFoundError(fpath)
+        cp=fpath.with_suffix(".checkpoint.json.gz")
+        df=pd.DataFrame(cache.resume(cp,key,job,len(a),warm))
+        return df.assign(kind="annual",event="full",seed=seed,
+                         regime="stress" if seed%2==0 else "sampled")
     if fpath.exists():
         df=pd.read_csv(fpath,dtype={"event":str})
     elif mode=="ranked" and seed==SEED:
@@ -132,6 +143,8 @@ def event_segments(code):
 
 
 def audit(seed=SEED,source="cache",allow_prefix=False):
+    if not __debug__:
+        raise RuntimeError("Run the physical audit without Python optimization")
     inputs=case_inputs("annual","full",seed)
     d,g,t,a,c,warm=inputs
     sensor=experiment_inputs(seed,"stress" if seed%2==0 else "sampled",len(a),warm)
