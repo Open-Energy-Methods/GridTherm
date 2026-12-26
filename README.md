@@ -1,4 +1,4 @@
-# GridTherm v0.9.0
+# GridTherm v0.9.1
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
@@ -29,6 +29,10 @@ No simulated thermal or margin violations; refined and adaptive reduce ENS in ea
 The v0.7.0 qualification includes 235 Windows regression tests, 1,591 newly audited pandapower comparisons (A/B/D), 12/12 expanded C PRAS statistical comparisons, 12 analytical D result rows reproduced and 56/56 D PRAS candidate-risk metric checks (28 unique configurations). Including previous releases, 8,556 external electrical comparisons were reported, of which 7,746 have raw evidence in the cumulative publication inventory. These checks are numerical/statistical, not proof of physical accuracy or equivalence.
 
 Negative findings are retained: seed recovery can increase annual EENS, conditional sampling does not necessarily reduce overall EENS variance, greedy storage control can worsen reliability with larger ratings, and original grid-injection EFC remains unresolved. Four-year CIGRE capacity estimates are exploratory. Native PRAS capacity-credit root validation and independent physical validation are not established.
+
+## Reproducibility fixes in v0.9.1
+
+Read the [cache migration and verification guide](research/verification_v091.md) before resuming earlier jobs. The numerical results above remain the archived v0.9.0 panel.
 
 ## Quick start
 

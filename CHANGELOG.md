@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 — unreleased
+- Verify completed GT-228 results and restart checkpoints against the job, generated inputs, software environment and source. Old unverified caches require regeneration.
+- Keep the annual panel checks active under Python optimization. Reconcile monthly totals and paired shortage thresholds and move the historical outcome direction to a regression test.
+- Preserve the original v0.9.0 manifest and superseded files. Add distribution smoke tests and a measurement screening protocol.
+
 ## 0.9.0
 - Adds constrained look-ahead storage dispatch and refined/adaptive controllers, continuous thermal extrema and monitoring, with synthetic scenario and recovery methods.
 - Adds matched four-seed annual qualification (GT-231J), aggregate energy/shortage trade-offs, thermal exposure, outage stratification, independent storage closure and restart audit evidence.
