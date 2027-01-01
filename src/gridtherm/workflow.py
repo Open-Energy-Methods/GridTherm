@@ -55,15 +55,20 @@ def replay(scenario, policy="adaptive"):
         if f[:, 9].any() or z[:, [2, 10]].max() > 1e-7 or z[:, 5].any():
             raise RuntimeError("ranked certificate failed")
         steps = [(f[i, 0], z[i, 0], z[i, 1], f[i, 8], f[i, 6], f[i, 7],
-                  "ranked", s[i], f[i, 13:15]) for i in range(n)]
+                  "ranked", s[i], f[i, 13:15], f[i, 5]) for i in range(n)]
     else:
         raw = replay_mpc(d, g, tops, a, sensor, policy, warm=w)
         steps = [(r["ens"], r["oil"], r["hot"], r["soc"], r["charge"], r["discharge"],
                   r["status"], np.array([complex(r[f"p{k}"], r[f"q{k}"]) for k in range(1, 15)]),
-                  [r["k0"], r["k1"]]) for r in raw]
+                  [r["k0"], r["k1"]], r["renew_used"]) for r in raw]
     records = []
     previous = 0.
-    for i, (ens, oil, hot, soc, ch, dis, status, demand, caps) in enumerate(steps):
+    for i, (ens, oil, hot, soc, ch, dis, status, demand, caps, renewable) in enumerate(steps):
+        # Net nodal demand includes charging and excludes generation and discharge.
+        balance_ens = d[i].real.sum() - demand.real.sum() - renewable + ch - dis
+        if (not np.isfinite(balance_ens) or abs(ens - balance_ens) > 1e-6
+                or not -1e-7 <= renewable <= g[i].sum() + 1e-7):
+            raise RuntimeError(f"unserved energy mismatch at hour {i}")
         limits = circuit(tops[i]).limit.copy()
         limits[:4] = np.repeat(caps, 2)
         ac, bad = check(demand, tops[i], limits)
@@ -122,4 +127,9 @@ def audit(path):
     except (TypeError, KeyError) as exc:
         raise ValueError("invalid record") from exc
     _compare(record, expected)
+    scored = [r["ens_mwh"] for r in record["rows"] if r["scored"]]
+    if (any(r["ens_mwh"] < -1e-7 for r in record["rows"])
+            or abs(sum(scored)-record["ens_mwh"]) > 1e-6
+            or sum(v > 1e-6 for v in scored) != record["shortage_hours"]):
+        raise ValueError("inconsistent energy or shortage count")
     return True

@@ -1,4 +1,4 @@
-# GridTherm v1.0.0
+# GridTherm v1.0.1
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
@@ -19,7 +19,9 @@ print(result["ens_mwh"], result["shortage_hours"])
 
 This example removes the first transformer after one warm-up hour. It reports energy not served in MWh and shortage hours over the remaining three hours. The audit regenerates the record and compares every field.
 
-[Research report (PDF)](research/GridTherm_v1.0.0_Research_Report.pdf) · [Full text](research/GridTherm_reliability_report.md) · [API, migration and reproduction](research/v1.md) · [Robustness and external power flow](development/gt240/README.md)
+[Scientific report (PDF)](research/paper/GridTherm_v1.0.1_Research_Report.pdf) · [LaTeX source and build](research/paper/) · [Observer and switching analysis](development/gt241/) · [API, migration and reproduction](research/v1.md) · [Robustness and external power flow](development/gt240/README.md)
+
+**v1.0.1 research update.** With the ranked reference given bounded-error temperature observations, refined and adaptive MPC saved 50.36 and 41.66 MWh per synthetic year on average, while adding 24.75 and 17.13 shortage hours. In a separate transformer experiment, 58 of 60 low-voltage targets spanning loading exceeded the upper forecast bound. The 60 windows overlap a single event. See the [original v1.0.0 report](research/GridTherm_v1.0.0_Research_Report.pdf) for the initial comparison.
 
 Version 1 stabilizes the short synthetic replay and JSON schema. The original controller algorithms remain frozen. Among 11 stress cases, ten returned 80 hourly decisions that passed a second AC solver. Complete solver loss returned no decision. The scientific limits below still apply.
 

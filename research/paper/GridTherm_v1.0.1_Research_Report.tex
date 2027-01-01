@@ -1,0 +1,414 @@
+% Compile twice with pdfLaTeX in this directory. The CSV files are plot inputs.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=17pt]{geometry}
+\usepackage{xcolor,fancyhdr,caption,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{rust}{HTML}{AF4819}
+\definecolor{slate}{HTML}{485E6F}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Abhijith Sivaprasadan},
+ pdftitle={Reliability trade-offs in distribution dispatch and transformer temperature forecasting},
+ pdfsubject={GridTherm v1.0.1 technical research report}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GridTherm\enspace\textcolor{sea}{/}\enspace Research report}
+\fancyhead[R]{\small\sffamily\color{slate}Power system reliability\quad v1.0.1}
+\fancyfoot[L]{\small\sffamily\color{slate}A. Sivaprasadan\quad\textbar\quad 1 January 2027}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage\enspace/\enspace\pageref*{end}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .7pt\hfill}}
+\linespread{1.105}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=sea},labelsep=period,skip=5pt,justification=raggedright,singlelinecheck=false}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}\sffamily #1}{#1}}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\large\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\degC}{\ensuremath{\,^{\circ}\mathrm{C}}}
+\newcommand{\ens}{\mathrm{ENS}}
+\newcommand{\repo}{https://github.com/Open-Energy-Methods/GridTherm}
+\newcommand{\study}[1]{\href{\repo/tree/v1.0.1/development/gt#1}{GT-#1}}
+\newcommand{\datafile}[2]{\href{\repo/blob/v1.0.1/#1}{#2}}
+\newcommand{\tabletop}[1]{\par\medskip{\captionof{table}{#1}\par}\nobreak}
+\pgfplotsset{paper/.style={width=.49\linewidth,height=54mm,axis line style={slate!65},
+ tick style={slate!60},tick label style={font=\footnotesize\sffamily,color=ink},
+ title style={font=\small\sffamily\bfseries,color=ink},label style={font=\footnotesize\sffamily},
+ ymajorgrids=true,grid style={slate!18},xtick align=outside,ytick align=outside,
+ axis x line*=bottom,axis y line*=left,scaled ticks=false}}
+\begin{document}
+\raggedbottom
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Reliability trade-offs in distribution dispatch and transformer temperature forecasting\par}
+\vspace{2mm}
+{\large\bfseries Abhijith Sivaprasadan, MIET}\par
+{\small\color{slate}Independent research \enspace$\cdot$\enspace Stockholm, Sweden
+\hfill \href{\repo/releases/tag/v1.0.1}{Software and data record}}\par
+\vspace{2mm}\hrule
+\sub{Abstract}
+We examine two ways in which an average can obscure risk in distribution systems.
+In eight synthetic years on a medium-voltage network, we compared ranked dispatch
+with two model predictive control (MPC) policies under paired telemetry schedules.
+The original reference ignored temperature updates. In a subsequent comparison
+with those updates enabled, refined and adaptive MPC reduced annual energy
+not served by 50.36 and 41.66\,MWh, respectively, while adding 24.75 and 17.13
+hours with shortfalls above $10^{-6}$\,MWh. Both directions held in every
+schedule-averaged year. The reduction in hours above 1\,MWh was less consistent.
+In a separate retrospective study of one 40\,MVA transformer, nominal 90\%
+one-hour intervals covered 86.1\% and 90.8\% of low- and high-voltage winding
+measurements. Coverage fell to 4.2\% and 7.5\% across two load changes. During
+loading, the low-voltage probe exceeded the upper bound by as much as
+15.51\degC. These results motivate reporting shortage severity alongside
+frequency and testing forecast intervals separately for loading and unloading.
+
+{\small\textbf{Keywords}\quad Distribution reliability, storage dispatch, transformer thermal dynamics,
+forecast uncertainty, switching events.}
+\sect{Introduction}
+A storage controller can reduce the energy curtailed during a long outage by
+rationing energy over more hours. Whether this improves service depends on
+how users experience the resulting deficits. Counting every hour with a
+shortfall and summing the curtailed energy can lead to different dispatch
+choices. Does that disagreement persist when the reference controller can
+also use temperature measurements?
+
+Temperature information raises a second question. A forecaster may track
+slow drift accurately but underestimate heating just after a step in load.
+If an interval is narrowest when a large error is imminent, its average
+coverage gives a misleading account of thermal headroom. We therefore ask
+which side of the interval fails during each observed transition.
+
+We address these questions with separate experiments. The dispatch study
+uses a simulated network and thermal plant. The forecasting study uses
+measurements from a published transformer experiment~\cite{mad}. The measured
+forecasts never enter dispatch. A third, short experiment checks whether a
+second AC solver reproduces the operating points selected under stress.
+\newpage
+\sect{Paired distribution dispatch}
+\sub{Network and policy design}
+The balanced CIGRE medium-voltage model has 14 demand buses and two 25\,MVA
+transformers. Two batteries, each rated 1\,MW and 3\,MWh, operate at buses 5
+and 10. Simulated weather affects renewables and outages. Accelerated failures
+and immediate tie switching make the study a stress experiment. The model
+checks AC feasibility and constrains simulated oil and hot-spot temperatures
+to 94 and 109\degC{} with the study margin applied~\cite{gt}.
+
+Ranked dispatch follows a fixed priority rule. Both MPC policies plan up to
+three hours ahead, using present and previous-day information and holding
+network topology fixed over the forecast. Refined MPC uses the original
+planning routine. Adaptive MPC relaxes battery mode constraints, repairs
+conflicts and changes the reserve rule. Each policy executes only the current
+action before the next update.
+
+\sub{Experimental unit and endpoints}
+Eight weather and outage realisations (odd seeds 45907--45921) each cross two
+telemetry schedules and three policies. Plant parameters, bias and sensor
+noise are shared within a seed. The two schedules vary missingness and delay,
+including a 48-hour blackout. Each of the 48 paths includes 720 hours of
+warm-up and 8,760 scored hours. No thermal margin violation was recorded
+across the 455,040 simulated hours, including warm-up.
+
+For hourly energy deficits $e_t$ in MWh, define the annual endpoints
+\begin{equation}
+  \ens=\sum_{t=1}^{8760}e_t,\qquad
+  H(q)=\sum_{t=1}^{8760}\mathbf{1}\{e_t>q\}.
+\end{equation}
+We subtract the ranked result within each schedule, then average the two
+differences per seed. The sample mean weights all eight seeds equally.
+Intervals resample whole seeds with replacement (20,000 draws, RNG seed
+234). They describe between-seed variation and omit structural model error.
+
+\tabletop{Original comparison against ranked dispatch without temperature updates.
+Mean annual differences with marginal 95\% percentile intervals from \study{234}.}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Endpoint & Refined MPC & Adaptive MPC\\\midrule
+ENS (MWh) & $-53.15\;[-62.84,-42.79]$ & $-44.45\;[-54.18,-34.69]$\\
+$H(10^{-6})$ (h) & $+22.94\;[19.63,25.88]$ & $+15.31\;[12.69,18.44]$\\
+$H(0.01)$ (h) & $+22.13\;[18.88,25.00]$ & $+14.38\;[11.69,17.75]$\\
+$H(0.1)$ (h) & $+19.06\;[15.69,22.19]$ & $+8.56\;[6.25,11.19]$\\
+$H(1)$ (h) & $-2.38\;[-4.63,-0.25]$ & $-3.50\;[-5.75,-1.75]$\\
+\bottomrule
+\end{tabular*}\par}\vspace{6pt}
+Ranked dispatch averaged 1,569.59\,MWh of ENS and 103.75 primary shortage
+hours. The mean difference in counts reverses sign between 0.1 and 1\,MWh.
+$H(q)$ measures system shortfall hours. It cannot identify customer
+interruptions or their duration.
+
+{\small\color{slate}\textit{Correction.} For adaptive $H(0.01)$ the upper endpoint is 17.75 hours.
+The first edition repeated 18.44 from the preceding row. The underlying
+\href{\repo/blob/v1.0.1/development/gt234/summary.csv}{estimates} are unchanged.}
+\newpage
+\sect{Sensitivity to temperature observations}
+The original controllers received identical input streams, but ranked dispatch
+ignored temperature updates. To measure how this affected the comparison,
+we repeated all 16 ranked paths with the bounded-error observer enabled,
+allowing 2\,K for observation error and retaining the 1\,K constraint margin.
+All common input and schedule digests matched. We also replayed the 16
+original ranked paths and recovered their non-timing results within $10^{-7}$.
+The 32 MPC paths use archived summaries. This post hoc test reuses the
+same eight years and does not provide an independent sample.
+
+\tabletop{Annual means after enabling observations in the reference. Parentheses give
+the change from that reference. The threshold $q$ is in MWh per hourly step.}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Endpoint & Ranked, updated & Refined MPC & Adaptive MPC\\\midrule
+ENS (MWh) & 1,566.80 & $1{,}516.44\;(-50.36)$ & $1{,}525.14\;(-41.66)$\\
+$H(10^{-6})$ (h) & 101.94 & $126.69\;(+24.75)$ & $119.06\;(+17.13)$\\
+$H(1)$ (h) & 100.44 & $99.50\;(-0.94)$ & $98.38\;(-2.06)$\\
+\bottomrule
+\end{tabular*}\par}\vspace{6pt}
+The observer reduced ranked ENS by 2.79\,MWh on average. Both MPC policies
+saved energy and increased primary shortage hours in every year. Refined
+MPC reduced $H(1)$ in five years and adaptive MPC in seven. In seed 45917,
+refined MPC saved 42.71\,MWh but added two hours above 1\,MWh.
+
+\begin{center}
+\small\sffamily\textcolor{sea}{$\boldsymbol{\bullet}$\enspace Refined MPC}\qquad
+\textcolor{rust}{$\boldsymbol{\square}$\enspace Adaptive MPC}\par
+\pgfplotsset{years/.style={paper,xmin=0.4,xmax=8.6,xtick={1,...,8},xticklabels={07,09,11,13,15,17,19,21},xlabel={Year seed (last two digits)}}}
+\begin{tikzpicture}
+\begin{axis}[years,title={A\quad Change in ENS (MWh)},ymin=-80,ymax=0,ytick={-80,-60,...,0}]
+\addplot[only marks,sea,mark=*,mark size=2.1pt] table[col sep=comma,x expr=\coordindex+1,y=refinedens]{years.csv};
+\addplot[only marks,rust,mark=square,thick,mark size=2.3pt] table[col sep=comma,x expr=\coordindex+1,y=adaptiveens]{years.csv};
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[years,title={B\quad Change in $H(1)$ (h)},ymin=-6.6,ymax=2.6,ytick={-6,-4,...,2}]
+\draw[slate] (axis cs:.4,0)--(axis cs:8.6,0);
+\addplot[only marks,sea,mark=*,mark size=2.1pt] table[col sep=comma,x expr=\coordindex+1,y=refinedabove_1]{years.csv};
+\addplot[only marks,rust,mark=square,thick,mark size=2.6pt] table[col sep=comma,x expr=\coordindex+1,y=adaptiveabove_1]{years.csv};
+\end{axis}\end{tikzpicture}
+\end{center}
+{\captionof{figure}{Paired annual differences from the updated reference (\study{241}).
+Each marker averages two schedules. Overlaid symbols in B indicate equal changes.
+Negative values mean less curtailed energy or fewer hours above the threshold.}\par}
+
+\sub{Influence of individual years and stored energy}
+Omitting one year at a time gives mean savings of 47.32--54.84\,MWh for
+refined and 38.15--45.45\,MWh for adaptive MPC. As a sensitivity check, we
+valued changes in stored energy $S$ across the scored year using
+$\ens+0.95(S_{\rm start}-S_{\rm end})$. Savings were then 51.58 and
+42.75\,MWh. This assumes all residual inventory can be delivered at 95\%
+efficiency. It assigns no value to when or where energy is needed. The
+comparison still combines planning, reserve and storage rules.
+\newpage
+\sect{Transformer temperature forecasts}
+\sub{Measurements and forecast timing}
+Madshaven et al.~\cite{mad} reported step-loading experiments on a 40\,MVA
+transformer in Norway. We used the one-minute series over 264 hours, including
+both endpoints. The low-voltage (LV) and high-voltage (HV) channels measure
+local winding temperatures. Neither probe necessarily captures the hottest
+point in the winding.
+
+The first 192 hours supplied calibration targets. The next 72 hours supplied
+forecast origins and targets. Model development had already used this
+episode. Chronological replay prevents look-ahead in fitting but leaves
+selection effects. The source's operation list and its discussion of
+Figure~8 differ on whether the transformer remained energised after the
+last load removal (O8). We evaluate both interpretations, with disconnection
+as the nominal case.
+
+\sub{Thermal dynamics and statistical correction}
+Let $z$ denote top-oil temperature or a winding-to-oil temperature difference.
+For a lead $h$ in minutes, the physical forecast holds forcing at its current
+value and evolves each measured state by
+\begin{equation}
+ \widehat z_{t+h|t}=z_t+(1-\exp[-h/\tau])\,(z_t^\ast-z_t).
+\end{equation}
+The equilibrium $z_t^\ast$ includes an intercept, energisation status and
+squared apparent load relative to 40\,MVA. Oil equilibrium also includes
+ambient temperature. Separate rising and falling winding time constants
+are fitted to 60-minute changes. Oil and gradient forecasts sum to a physical
+probe forecast $p_{t+h|t}$.
+
+For each probe and lead, ridge regression predicts the residual from
+the physical change and four errors of forecasts that have just matured.
+With measured temperature $y_t$, the unscaled predictors are
+\begin{equation}
+ x_t=\big(p_{t+h|t}-y_t,\;(y_t-p_{t|t-k})_{k\in\{1,15,60,240\}}\big).
+\end{equation}
+For example, the 60-minute feature uses the prediction made one hour ago for the present minute. The calibration set determines the feature means and standard deviations.
+We minimise mean squared residual error with a $0.01\lVert\beta\rVert_2^2$
+penalty on the standardised slopes. A rescaling control uses only the first
+predictor, while persistence repeats $y_t$.
+
+\tabletop{Mean absolute error (\degC) at 4,261 one-hour origins per probe, O8 off.
+All four methods use the same targets (\study{238}).}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Probe & Persistence & Physical & Rescaling & Hybrid\\\midrule
+LV & 0.975 & 1.045 & 1.137 & \textbf{0.584}\\
+HV & 0.718 & 0.497 & 0.526 & \textbf{0.287}\\\bottomrule
+\end{tabular*}\par}\vspace{6pt}
+The residual history improved one-hour mean accuracy beyond simple
+rescaling. The hybrid also had the lowest four-hour error under both O8
+interpretations. At one minute persistence performed best on both channels.
+All comparisons assume immediate access to the origin measurements.
+\newpage
+\sect{Interval failure at load changes}
+For one-hour forecasts let $r_i=y_{i+60}-\widehat y_{i+60|i}$. At minute $t$
+the latest complete error is $r_{t-60}$. We form a nominal 90\% interval
+from the 649th smallest of 720 completed absolute errors,
+\begin{equation}
+ I_t=[\widehat y_{t+60|t}-b_t,\widehat y_{t+60|t}+b_t],\qquad
+ b_t=\operatorname{ord}_{649}\{|r_i|:t-779\leq i\leq t-60\}.
+\end{equation}
+Histories start at hour 192. A common 960-minute warm-up accommodates the
+longest lead, leaving 3,301 one-hour origins from hour 208. A crossing
+means the load changed sides of 1\,MVA after issue and by the target.
+This retrospective label plays no part in issuing the forecast.
+
+\tabletop{Hybrid intervals by load regime (\study{239}). Width is the full interval.
+The final two columns count targets above and below the band.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Probe & Regime & Origins & MAE (\degC) & Coverage & Width (\degC) & Above & Below\\\midrule
+LV & All & 3,301 & 0.716 & 86.1\% & 3.00 & 343 & 115\\
+ & No crossing & 3,181 & 0.457 & 89.2\% & 3.05 & 285 & 58\\
+ & Loading (O7) & 60 & 8.601 & 3.3\% & 0.67 & 58 & 0\\
+ & Unloading (O8) & 60 & 6.603 & 5.0\% & 2.56 & 0 & 57\\\midrule
+HV & All & 3,301 & 0.327 & 90.8\% & 1.45 & 218 & 85\\
+ & No crossing & 3,181 & 0.236 & 94.0\% & 1.47 & 162 & 30\\
+ & Loading (O7) & 60 & 2.871 & 6.7\% & 0.51 & 56 & 0\\
+ & Unloading (O8) & 60 & 2.604 & 8.3\% & 1.21 & 0 & 55\\\bottomrule
+\end{tabular*}\par}\vspace{6pt}
+\begin{center}
+\foreach \ev/\ttl in {O7/{A\quad Loading (O7)},O8/{B\quad Unloading (O8)}}{%
+\begin{tikzpicture}
+\begin{axis}[paper,title=\ttl,xmin=0,xmax=59,xtick={0,15,30,45,59},ymin=-11,ymax=17,ytick={-10,-5,...,15},xlabel={Target minutes from switch}]
+\addplot[sea,thick,dashed] table[col sep=comma,x=minute,y=\ev radius]{events.csv};
+\addplot[sea,thick,dashed] table[col sep=comma,x=minute,y expr=-\thisrow{\ev radius}]{events.csv};
+\addplot[rust,very thick] table[col sep=comma,x=minute,y=\ev]{events.csv};
+\end{axis}\end{tikzpicture}\hfill}
+\end{center}
+{\captionof{figure}{LV measured minus forecast temperature in \degC{} (solid) and the
+limits $\pm b_t$ (dashed). Each point comes from a different one-hour forecast
+issued before the switch. Positive errors indicate underprediction.}\par}
+
+Only 5 of 120 LV and 9 of 120 HV crossing targets fell inside the intervals.
+Loading produced upper misses of up to 15.51 and 5.49\degC{}, respectively.
+Every miss during unloading was below the band. Keeping O8 energised left
+these crossing counts unchanged. The windows overlap just two events.
+
+A fallback based on the last 60 completed errors selected persistence at
+1,331 LV and 981 HV origins. MAE rose to 0.868 and 0.431\degC{}. Coverage
+during crossings remained poor (5 and 10 targets). Recent errors offered
+little warning of the change in load.
+\newpage
+\sect{Stress tests and electrical verification}
+\sub{Protocol}
+We challenged adaptive MPC on the same eight-hour hot-weather segment
+(seed 240, hours 11--18), starting each case with empty storage. Delays
+reached three hours. Blackout removed both observation streams for six
+steps. Forecast bias reduced future demand by 20\% and raised future
+renewable availability by 30\%. The double outage removed one transformer
+and one line together for four hours. The combined case added heat,
+blackout and forecast bias to this outage. Two additional tests rejected
+either all multi-hour plans or all plans of any duration.
+
+For each returned decision we checked active energy balance, battery state
+and simulated thermal limits. A separate implementation in pandapower
+3.3.0~\cite{pp} solved the CIGRE network with the selected net active and
+reactive demand at all 14 buses. The comparison required voltage phasor
+and terminal current magnitude errors below $10^{-6}$ per unit and slack
+power differences below $10^{-5}$\,MW and $10^{-5}$\,MVAr.
+
+\tabletop{Adaptive dispatch over eight hours per case (\study{240}). Peak temperature
+is the simulated hot spot. Dashes denote a rejected run with no estimate.}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Perturbation & Decisions & ENS (MWh) & Peak (\degC)\\\midrule
+Reference & 8 & 4.59 & 101.01\\
+Delayed observations & 8 & 7.34 & 98.67\\
+Telemetry blackout & 8 & 5.49 & 100.75\\
+Ambient temperature $+10$\degC & 8 & 17.72 & 103.28\\
+Biased forecasts & 8 & 5.81 & 100.97\\
+Doubled first-hour load & 8 & 17.81 & 101.22\\
+Forced export & 8 & 0.00 & 77.16\\
+Double outage & 8 & 75.57 & 102.17\\
+Combined stress & 8 & 86.83 & 103.16\\
+Multi-hour solver loss & 8 & 4.58 & 101.04\\
+Complete solver loss & 0 & --- & ---\\\bottomrule
+\end{tabular*}\par}\vspace{6pt}
+\sub{Results and scope}
+All 80 decisions passed the AC comparison, including eight reverse-flow
+hours and eight hours with simultaneous outages. Minimum connected voltage
+was 0.95914 per unit. Maximum voltage and current discrepancies were below
+$4\times10^{-11}$ per unit. With multi-hour plans disabled, seven horizons
+shortened and the final one-hour solve proceeded normally.
+
+The double outage raised ENS by 70.98\,MWh relative to the reference.
+The combined case added a further 11.26\,MWh. Shared network assumptions
+and fixed injections limit the electrical check to agreement on the AC
+solution. The test establishes neither dispatch optimality nor the
+frequency of these deliberately imposed events.
+\newpage
+\sect{Discussion and conclusions}
+\sub{What changes the dispatch decision?}
+Minimising mean ENS favoured refined MPC in this sample. Minimising hours
+above 1\,MWh favoured adaptive MPC, while counting all shortfalls above the
+primary threshold favoured ranked dispatch. Giving the reference access
+to observations narrowed the energy difference and made the advantage in
+larger-shortage hours less consistent. A service objective should specify
+how much shortfall matters and how duration is valued before selecting
+a controller. The aggregate counts cannot reveal which customers bore
+the additional hours.
+
+\sub{What would test the thermal explanation?}
+The mean LV band spanning loading was only 0.67\degC{} wide, compared
+with 3.05\degC{} away from crossings. A rolling error history dominated by
+quiet operation can yield a small radius immediately before a large step.
+Two switches are insufficient to estimate the chance of this failure on
+a new asset. A prospective test should reserve an untouched transformer
+or campaign, verify probe placement and record the time when each switching
+instruction became available.
+
+Compare the present model with a forecast using only instructions available
+at issue time. Score announced and unannounced switches separately,
+reporting upper misses, interval width and fallback frequency by event.
+Using the realised switch time as a predictor would leak future information.
+A subsequent closed-loop test could then measure the effect on dispatch.
+
+\sub{Reproducibility and limitations}
+This revision reconciles reported shortfalls against net bus demand,
+renewable use and storage flows in the public replay. It also checks
+shortage totals during audit and counts compound status labels when a
+planning horizon is shortened. The original annual panel contained no
+shortened horizons. Its results are unchanged.
+
+The \href{\repo/tree/v1.0.1}{versioned repository} provides the paired
+\study{234} campaign, \study{236}--\study{239} thermal analyses,
+\study{240} electrical comparisons and \study{241} sensitivity checks.
+The \datafile{research/paper/README.md}{build instructions} reproduce the
+figures from archived data. The \datafile{research/confirmation_v092.md}{proposed
+30-year confirmation} remains unexecuted. Eight synthetic years cannot
+characterise real outage risk. The results support research comparisons
+only and establish no operational rating or protection limit.
+
+{\small\textbf{Disclosure.} This independent technical report has not undergone peer
+review. AI tools assisted implementation, analysis and drafting. Original
+software is MIT licensed. Third-party measurements retain their
+\datafile{THIRD_PARTY_NOTICES.md}{source terms}.}
+
+{\small
+\renewcommand{\refname}{\large\sffamily\color{ink}References}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{mad} I. Madshaven et al. (2024). Experimental study of clamping pressure
+during step loading of power transformer with and without prior energisation.
+\textit{Energies} \textbf{17}, 2898.
+\href{https://doi.org/10.3390/en17122898}{doi:10.3390/en17122898}.
+\bibitem{gt} A. Sivaprasadan (2027). \textit{GridTherm: Electrothermal Reliability
+and Capacity-Value Qualification}. Software and research records,
+\href{\repo/releases/tag/v1.0.1}{version 1.0.1}.
+\bibitem{pp} L. Thurner et al. (2018). pandapower---An open-source Python tool for
+convenient modeling, analysis, and optimization of electric power systems.
+\textit{IEEE Transactions on Power Systems} \textbf{33}, 6510--6521.
+\href{https://doi.org/10.1109/TPWRS.2018.2829021}{doi:10.1109/TPWRS.2018.2829021}.
+\end{thebibliography}}
+\label{end}
+\end{document}

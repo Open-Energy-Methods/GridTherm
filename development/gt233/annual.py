@@ -18,8 +18,14 @@ SEED = 45905
 DAY = "full"
 
 
-def trial(job):
+def shortened_count(status):
+    return int(status.str.startswith("shortened").sum())
+
+
+def trial(job, *, ranked_observer=False):
     mode, latency = job
+    if ranked_observer and mode != "ranked":
+        raise ValueError("observer sensitivity requires ranked mode")
     seed = SEED
     d, g, t, a, c, warm = run.case_inputs("annual", DAY, seed)
     base = run.experiment_inputs(seed, "sampled", len(a), warm)
@@ -36,7 +42,7 @@ def trial(job):
     cache = run.cache
     job_id = ("annual", DAY, seed, mode)
     fingerprint = cache.identity(job_id, (d,g,t,a,c,warm), sensor, __file__)
-    folder = Path("cache233") / str(seed)
+    folder = Path("cache241" if ranked_observer else "cache233") / str(seed)
     folder.mkdir(parents=True, exist_ok=True)
     cp = folder / f"{mode}-{latency}.json.gz"
     writes = []
@@ -47,7 +53,7 @@ def trial(job):
         f, s, k, z, truth = dispatch(
             gains_for(seed, -2),
             *sensor,
-            0,
+            2 if ranked_observer else 0,
             1.0,
             a,
             d,
@@ -123,6 +129,8 @@ def trial(job):
     assert digest(common) == key and digest([delays]) == schedule
     args = ("annual", DAY, seed)
     row = report.verify(df, *args, mode)
+    # Preserve the frozen GT-227 verifier and count qualified status names here.
+    row["shortened"] = shortened_count(df.status)
     if mode != "ranked":
         report.independent_bus_check(df, *args)
     assert row.pop("regime") == "sampled"

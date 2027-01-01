@@ -12,7 +12,7 @@ from importlib.metadata import version
 from pathlib import Path
 import sys
 import gridtherm
-if version('gridtherm') != '1.0.0' or Path(sys.prefix) not in Path(gridtherm.__file__).resolve().parents:
+if version('gridtherm') != '1.0.1' or Path(sys.prefix) not in Path(gridtherm.__file__).resolve().parents:
     raise RuntimeError('unexpected distribution or import location')
 from gridtherm.workflow import Scenario, replay, export, audit
 
