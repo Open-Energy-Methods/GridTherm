@@ -1,10 +1,14 @@
-# GridTherm v0.9.2
+# GridTherm v0.9.3
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
 Independent research software by **Abhijith Sivaprasadan, MIET**. AI-assisted implementation and documentation, with investigator review. GridTherm connects retrospective transformer condition estimation, constrained distribution-network operation and probabilistic resource adequacy through a modular verification workflow. It is not an operational rating, protection, accreditation or certified asset-management tool.
 
 [Scientific manuscript (PDF)](research/manuscript/manuscript_final.pdf) · [Manuscript source](research/manuscript/manuscript_final.md) · [Qualification record](PUBLICATION.md) · [Claim register](research/publication_v070/claim_register_final.csv) · [Verification matrix](research/publication_v070/verification_matrix_final.md) · [Reproduction guide](research/reproduction_v070e.md)
+
+## v0.9.3 — thermal forecast evaluation
+
+The [research report](research/GridTherm_reliability_report.md) separates synthetic grid reliability from retrospective winding temperature forecasts. [GT-239](development/gt239/README.md) found severe interval undercoverage around switching. The empirical bands and fallback are unsuitable for operational limits. See the [measurement intake requirements](research/thermal_episode.md).
 
 ## v0.9.2 — paired synthetic study
 

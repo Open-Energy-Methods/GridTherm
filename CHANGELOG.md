@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.9.2 — unreleased
+## 0.9.3
+
+- Add thermal episode screening and calibrated oil and winding forecasts on an archived transformer record.
+- Compare persistence, directional dynamics and causal residual correction. Document the failure of empirical intervals during switching and the limits of fallback.
+
+## 0.9.2
 
 - Archive 48 paired annual paths as summaries with weather-block uncertainty estimates and hourly reconciliation tooling.
 - Document the threshold-dependent reliability trade-off and a proposed confirmation design.
