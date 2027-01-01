@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 — 1 January 2027
+
+- Publish the release candidate workflow and schema 1 unchanged, with the six-page scientific report in PDF and Markdown.
+- Use the release manifest for exact file verification. The original software licence and third-party data restrictions remain in effect.
+
 ## 1.0.0rc1
 
 - Freeze the four public workflow operations and schema 1. Exercise replay, export and audit from installed source and wheel distributions.
