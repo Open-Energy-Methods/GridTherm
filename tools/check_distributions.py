@@ -12,16 +12,18 @@ from importlib.metadata import version
 from pathlib import Path
 import sys
 import gridtherm
-from gridtherm.cigre_gt227 import inputs
-from gridtherm.cigre_gt228 import replay_mpc
-from gridtherm.thermal_gt226 import experiment_inputs
-if version('gridtherm') != '0.9.3' or Path(sys.prefix) not in Path(gridtherm.__file__).resolve().parents:
+if version('gridtherm') != '1.0.0rc1' or Path(sys.prefix) not in Path(gridtherm.__file__).resolve().parents:
     raise RuntimeError('unexpected distribution or import location')
-d,g,t,a = inputs('hot','none',hours=8)[:4]
-rows = replay_mpc(d,g,t,a,experiment_inputs(45800,'stress',8,0),'adaptive',warm=0)
-if len(rows)!=8 or any(r['over_margin'] or r['over'] for r in rows):
-    raise RuntimeError('short replay failed')
-print('PASS', version('gridtherm'), len(rows), 'hours')
+from gridtherm.workflow import Scenario, replay, export, audit
+
+result = replay(Scenario(hours=4, warmup=1, outage="T1"), "adaptive")
+export(result, "run.json")
+assert audit("run.json")
+print(result["ens_mwh"], result["shortage_hours"])
+if len(result["rows"]) != 4 or result["ens_mwh"] <= 0:
+    raise RuntimeError("unexpected short replay")
+Path("run.json").unlink()
+print("PASS", version("gridtherm"), "replay and audit")
 """
 
 

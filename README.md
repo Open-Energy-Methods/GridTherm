@@ -1,10 +1,29 @@
-# GridTherm v0.9.3
+# GridTherm v1.0.0rc1
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
 Independent research software by **Abhijith Sivaprasadan, MIET**. AI-assisted implementation and documentation, with investigator review. GridTherm connects retrospective transformer condition estimation, constrained distribution-network operation and probabilistic resource adequacy through a modular verification workflow. It is not an operational rating, protection, accreditation or certified asset-management tool.
 
-[Scientific manuscript (PDF)](research/manuscript/manuscript_final.pdf) · [Manuscript source](research/manuscript/manuscript_final.md) · [Qualification record](PUBLICATION.md) · [Claim register](research/publication_v070/claim_register_final.csv) · [Verification matrix](research/publication_v070/verification_matrix_final.md) · [Reproduction guide](research/reproduction_v070e.md)
+## Run a short study
+
+Start in a checkout with Python 3.10 or 3.12. Install with `python -m pip install .`, then run this example in a directory without a file named `run.json`. The first run compiles numerical routines.
+
+```python
+from gridtherm.workflow import Scenario, replay, export, audit
+
+result = replay(Scenario(hours=4, warmup=1, outage="T1"), "adaptive")
+export(result, "run.json")
+assert audit("run.json")
+print(result["ens_mwh"], result["shortage_hours"])
+```
+
+This example removes the first transformer after one warm-up hour. It reports energy not served in MWh and shortage hours over the remaining three hours. The audit regenerates the record and compares every field.
+
+[Scientific research report](research/GridTherm_reliability_report.md) · [API, migration and reproduction](research/v1.md) · [Robustness and external power flow](development/gt240/README.md)
+
+Version 1 stabilizes the short synthetic replay and JSON schema. The original controller algorithms remain frozen. Among 11 stress cases, ten returned 80 hourly decisions that passed a second AC solver. Complete solver loss returned no decision. The scientific limits below still apply.
+
+[Historical v0.7 manuscript (PDF)](research/manuscript/manuscript_final.pdf) · [Manuscript source](research/manuscript/manuscript_final.md) · [Qualification record](PUBLICATION.md) · [Claim register](research/publication_v070/claim_register_final.csv) · [Verification matrix](research/publication_v070/verification_matrix_final.md) · [Reproduction guide](research/reproduction_v070e.md)
 
 ## v0.9.3 — thermal forecast evaluation
 
@@ -42,7 +61,7 @@ Negative findings are retained: seed recovery can increase annual EENS, conditio
 
 Read the [cache migration and verification guide](research/verification_v091.md) before resuming earlier jobs. The numerical results above remain the archived v0.9.0 panel.
 
-## Quick start
+## Full regression and evidence checks
 
 Python 3.10 reference environment:
 

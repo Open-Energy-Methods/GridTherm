@@ -2,11 +2,11 @@
 
 Abhijith Sivaprasadan, MIET
 
-GridTherm technical research report · 31 December 2026 · Independent research
+GridTherm technical research report · 1 January 2027 · Independent research
 
 ## Abstract
 
-A controller can reduce unserved energy while increasing the number of hours with shortages. Similarly, a thermal forecast can achieve low average error while missing the effects of switching. This study examines both problems using two separate experiments. In a synthetic medium-voltage network, eight weather and outage realizations were each simulated under two telemetry schedules and three dispatch policies. Relative to ranked dispatch, refined and adaptive model predictive control reduced annual unserved energy by 53.15 and 44.45 MWh, respectively, but added 22.94 and 15.31 shortage hours. Both reduced mean counts above 1 MWh per hour. In a separate replay of measurements from a 40 MVA transformer, a hybrid model corrected physical forecasts using previously observed errors. Its nominal 90% one-hour bands covered 86.1% of low-voltage and 90.8% of high-voltage winding observations overall. Coverage fell to 4.2% and 7.5% in windows spanning two load changes. These results support reporting shortage severity alongside frequency and evaluating forecast uncertainty separately during transitions. They do not establish safe operating limits.
+A controller can reduce unserved energy while increasing the number of hours with shortages. Similarly, a thermal forecast can achieve low average error while missing the effects of switching. This study examines both problems using two separate experiments and a numerical stress test. In a synthetic medium-voltage network, eight weather and outage realizations were each simulated under two telemetry schedules and three dispatch policies. Relative to ranked dispatch, refined and adaptive model predictive control reduced annual unserved energy by 53.15 and 44.45 MWh, respectively, but added 22.94 and 15.31 shortage hours. Both reduced mean counts above 1 MWh per hour. In a separate replay of measurements from a 40 MVA transformer, a hybrid model corrected physical forecasts using previously observed errors. Its nominal 90% one-hour bands covered 86.1% of low-voltage and 90.8% of high-voltage winding observations overall. Coverage fell to 4.2% and 7.5% in windows spanning two load changes. In a separate stress test, all 80 accepted hourly decisions agreed with a second AC power-flow solver, while complete solver loss produced no action. These results support reporting shortage severity alongside frequency and evaluating forecast uncertainty separately during transitions. They do not establish safe operating limits.
 
 Keywords: distribution reliability, transformer thermal dynamics, model predictive control, forecast calibration, telemetry loss
 
@@ -104,21 +104,45 @@ Only five LV and nine HV transition targets fell inside the bands. The largest u
 
 The fallback selected persistence at 1,331 LV and 981 HV one-hour origins. It increased MAE from 0.716 to 0.868 °C for LV and from 0.327 to 0.431 °C for HV. During crossings it covered only five LV and ten HV targets. Recent forecast performance offered little warning of an impending change.
 
+![Annual differences in shortage hours and empirical coverage by transition group](endpoints_v1.svg)
+
+**Figure 1.** Panel A shows mean annual changes from ranked dispatch and marginal 95% bootstrap intervals over eight paired years. Panel B shows the empirical coverage of hybrid prediction bands for low-voltage (LV) and high-voltage (HV) probes. The crossing group contains 120 overlapping forecasts from two events. The panels represent separate experiments.
+
 ---
 
-## 5. Discussion and conclusions
+## 5. Short-duration stress tests and electrical verification
+
+### 5.1 Protocol
+
+A separate experiment tested whether the adaptive controller could return electrically feasible decisions under adverse conditions and reject a complete solver failure [7]. Eleven cases used the same eight-hour hot-weather segment, seed 240 and initially empty storage. Perturbations included delayed or missing observations, an additional 10 °C of ambient heating, biased forecasts, high initial demand, renewable export and simultaneous loss of a transformer and a line for four hours. The combined case applied the two outages, heat, missing telemetry and forecast bias together. Two fault injections respectively removed multi-hour plans and all plans.
+
+Each accepted step was checked for energy balance, storage consistency and simulated thermal limits. A second implementation, pandapower 3.3.0, solved the native CIGRE network with the same net active and reactive powers at all 14 demand buses. Acceptance required voltage phasor and terminal current magnitude errors below 0.000001 per unit and slack active and reactive power errors below 0.00001 MW and MVAr, respectively. This comparison conditions on the selected injections. It cannot verify the optimality of the dispatch.
+
+### 5.2 Results
+
+Ten cases produced 80 hourly decisions. All 80 passed the independent power-flow comparison, including eight reverse-flow hours and eight hours with simultaneous outages. Minimum connected voltage was 0.95914 per unit. Maximum voltage and current discrepancies were below 4 × 10⁻¹¹ per unit. When multi-hour plans failed, the controller shortened seven horizons. When all plans failed it returned no action. The rejected run has no estimate of ENS.
+
+![Eight-hour energy not served in ten completed adaptive dispatch cases](stress_v1.svg)
+
+**Figure 2.** Energy not served by perturbation. Orange bars identify the two cases with simultaneous network outages. Empty peak denotes a doubled first-hour load with initially empty batteries. Shorten denotes loss of multi-hour plans. Export completed with zero ENS.
+
+Relative to the 4.59 MWh reference, the simultaneous outages raised ENS to 75.57 MWh. Adding heat, missing telemetry and forecast bias raised it by another 11.26 MWh. These deliberately selected cases quantify sensitivity over one segment. They cannot establish event frequencies or separate the interactions among the combined perturbations.
+
+---
+
+## 6. Discussion and conclusions
 
 The annual results expose a choice between total energy curtailed and the frequency of shortfalls. A decision based on ENS alone favours refined MPC on average. A decision based on hours above 1 MWh favours adaptive MPC. A decision based on all hours above the primary threshold favours ranked dispatch. The choice of threshold should precede policy selection and reflect the consequences of the shortage.
 
 For transformer monitoring, the intervals were narrower during load crossings even though errors were larger. The rolling estimator draws on past residuals. When the preceding hours are quiet, those residuals contain little information about a future step. The observed failure therefore warrants testing forecasts conditioned on switching schedules actually available to the operator. Using the realised transition time as a predictor would invalidate that test.
 
-### 5.1 Limits and next experiment
+### 6.1 Limits and next experiment
 
 Eight synthetic years provide a small sample of possible grid conditions. The bootstrap intervals describe variability among these years. They omit structural model error. A proposed 30-year confirmation design remains unexecuted [2]. The thermal experiment covers one previously studied asset. Adjacent forecasts overlap, and only two load transitions enter the interval evaluation. These data cannot support a general probability of coverage during switching.
 
 A prospective study should reserve an untouched transformer or experiment, verify sensor location and calibration, and record switching notice times. Compare scheduled and unscheduled events separately, with upper-bound misses, width and fallback frequency reported alongside average error. Only after these tests should a closed-loop simulation investigate how forecast uncertainty affects dispatch. The present results support a research comparison, without operational rating or protection approval.
 
-### 5.2 Data, software and disclosure
+### 6.2 Data, software and disclosure
 
 The public repository contains the simulation summaries, scoring code, tests and source notices. The software licence does not extend to third-party measurements. This independent technical report has not undergone peer review. AI tools assisted implementation, analysis and drafting.
 
@@ -135,3 +159,5 @@ The public repository contains the simulation summaries, scoring code, tests and
 [5] [GridTherm GT-238. Rolling-origin forecasts, correction methods and matched scores.](../development/gt238/README.md)
 
 [6] [GridTherm GT-239. Empirical prediction intervals, transition partitions and fallback audit.](../development/gt239/README.md)
+
+[7] [GridTherm GT-240. Fault-injection protocol, accepted points and pandapower comparison ledger.](../development/gt240/README.md)

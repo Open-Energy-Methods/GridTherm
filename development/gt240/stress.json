@@ -1,0 +1,118 @@
+[
+  {
+    "case": "reference",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 4.593855693811271,
+    "peak_c": 101.00635631217244,
+    "max_line_pu": 0.8152388657986305
+  },
+  {
+    "case": "delayed",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 7.335047238014366,
+    "peak_c": 98.67097181386997,
+    "max_line_pu": 0.8152388657986305
+  },
+  {
+    "case": "blackout",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 5.4941800801664,
+    "peak_c": 100.74739900441956,
+    "max_line_pu": 0.8152388657986305
+  },
+  {
+    "case": "heat",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 17.71891616423032,
+    "peak_c": 103.27615738211166,
+    "max_line_pu": 0.8152388657986305
+  },
+  {
+    "case": "bias",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 5.807677369274472,
+    "peak_c": 100.96909215346331,
+    "max_line_pu": 0.792694692303765
+  },
+  {
+    "case": "outages",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 75.57380839966878,
+    "peak_c": 102.16847411199623,
+    "max_line_pu": 0.8152388657986305
+  },
+  {
+    "case": "empty_peak",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 17.813735175354108,
+    "peak_c": 101.21667064754476,
+    "max_line_pu": 0.8254942287381455
+  },
+  {
+    "case": "export",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 0.0,
+    "peak_c": 77.15701045789002,
+    "max_line_pu": 0.6463722795764686
+  },
+  {
+    "case": "combined",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "base_refined": 8
+    },
+    "ens_mwh": 86.83205530903717,
+    "peak_c": 103.15798943135609,
+    "max_line_pu": 0.792694692303765
+  },
+  {
+    "case": "shorten",
+    "hours": 8,
+    "status": "verified",
+    "tags": {
+      "shortened_refined": 7,
+      "base_refined": 1
+    },
+    "ens_mwh": 4.5796679146976516,
+    "peak_c": 101.03930804989238,
+    "max_line_pu": 0.8219810096962301
+  },
+  {
+    "case": "unavailable",
+    "hours": 0,
+    "status": "rejected_solver_outage"
+  }
+]
