@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0rc1
+
+- Freeze the four public workflow operations and schema 1. Exercise replay, export and audit from installed source and wheel distributions.
+- Integrate stress results, external comparisons, figures, limits and reproduction instructions into the research record.
+
+## 0.9.5 — development milestone
+
+- Add a bounded synthetic replay with explicit policy and scenario choices, exclusive JSON export and regeneration checks.
+
+## 0.9.4 — development milestone
+
+- Add GT240 perturbations, solver failures and an external AC replay of 80 accepted decisions. Preserve the rejected case separately.
+
 ## 0.9.3
 
 - Add thermal episode screening and calibrated oil and winding forecasts on an archived transformer record.
