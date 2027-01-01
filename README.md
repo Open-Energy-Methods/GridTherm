@@ -1,4 +1,4 @@
-# GridTherm v1.0.0rc1
+# GridTherm v1.0.0
 
 **Electrothermal Reliability and Capacity-Value Qualification**
 
@@ -19,7 +19,7 @@ print(result["ens_mwh"], result["shortage_hours"])
 
 This example removes the first transformer after one warm-up hour. It reports energy not served in MWh and shortage hours over the remaining three hours. The audit regenerates the record and compares every field.
 
-[Scientific research report](research/GridTherm_reliability_report.md) · [API, migration and reproduction](research/v1.md) · [Robustness and external power flow](development/gt240/README.md)
+[Research report (PDF)](research/GridTherm_v1.0.0_Research_Report.pdf) · [Full text](research/GridTherm_reliability_report.md) · [API, migration and reproduction](research/v1.md) · [Robustness and external power flow](development/gt240/README.md)
 
 Version 1 stabilizes the short synthetic replay and JSON schema. The original controller algorithms remain frozen. Among 11 stress cases, ten returned 80 hourly decisions that passed a second AC solver. Complete solver loss returned no decision. The scientific limits below still apply.
 
