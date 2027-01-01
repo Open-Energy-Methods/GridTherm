@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 1 January 2027
+
+- Cross-check replay energy against active injections, renewable use and storage flows. Check exported shortage totals and counts during audit. Preserve schema 1.
+- Count composite shortened-horizon labels in GT-233 without modifying the archived GT-227 verifier.
+- Add the GT-241 observer sensitivity and directional switching analysis. Publish a revised scientific paper with LaTeX sources and reproducible plots. Retain the original report.
+
 ## 1.0.0 — 1 January 2027
 
 - Publish the release candidate workflow and schema 1 unchanged, with the six-page scientific report in PDF and Markdown.
